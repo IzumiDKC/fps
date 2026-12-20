@@ -85,10 +85,13 @@ function Confirm-FpsData($name){
 }
 function Backup-FpsData($name,$bak){
  if(!$bak -or ![IO.Path]::IsPathRooted($bak) -or $bak -notmatch '\.bak$'){throw 'Use -File absolute.bak'}
+ if($server -eq '.\SQLEXPRESS' -and (Test-Path -LiteralPath $bak)){throw 'Choose a new backup filename'}
+ $existing=Invoke-FpsSql master "EXEC master.dbo.xp_fileexist @f" @{f=$bak}
+ if($existing[0]){throw 'Backup file exists on server'}
  Invoke-FpsSql master "BACKUP DATABASE [$name] TO DISK=@f WITH COPY_ONLY,CHECKSUM,NOINIT; RESTORE VERIFYONLY FROM DISK=@f WITH CHECKSUM;" @{f=$bak}
 }
 function Restore-FpsData($name,$bak){
- if(!$bak -or !$name -or (Get-FpsDatabase $name)){throw 'Require -File and a NEW -Target WebFPS_Clone_<id>'}
+ if(!$bak -or !$name -or $name -eq $db -or (Get-FpsDatabase $name)){throw 'Require -File and a NEW -Target WebFPS_Clone_<id>'}
  $files=@(Invoke-FpsSql master 'RESTORE FILELISTONLY FROM DISK=@f' @{f=$bak})
  if($files.Count -ne 2 -or $files[0].Type -ne 'D' -or $files[1].Type -ne 'L'){throw 'Expected one data and one log file'}
  $dir=Invoke-FpsSql master "SELECT SERVERPROPERTY('InstanceDefaultDataPath') d, SERVERPROPERTY('InstanceDefaultLogPath') l"

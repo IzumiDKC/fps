@@ -1,0 +1,18 @@
+.game,.game canvas,.hud,.veil,.flash{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.hud,.hint{pointer-events:none;text-shadow:1px 2px 4px #0008;font:700 25px var(--title)}
+.hud>*{position:absolute}.timer,.objective,.reticle,.dead,.hint,.scope,progress,.hurt{left:50%;transform:translateX(-50%)}
+.timer,.life,.ammo,.feed div,.hint,.objective,.dead{padding:8px 18px;background:#10171bec}
+.timer{top:3vh;padding:0;font-size:31px}.timer b{display:inline-block;background:#c73e22;padding:6px 16px;margin-right:13px}.timer b:last-child{background:#126990;margin:0 0 0 13px}
+.objective{top:calc(3vh + 53px);font-size:16px;white-space:nowrap}
+.radar{left:2vw;top:3vh;width:clamp(130px,14vw,240px);background:#10171bcf;border:1px solid #fff7}
+.life,.ammo{bottom:4vh;display:flex;align-items:center;gap:12px;font-size:36px}
+.life,.money{left:2vw}.life svg{color:#ff793c}.life svg+svg,.life svg:nth-child(2){color:#8ad2fc}.money{bottom:calc(4vh + 66px);font-size:19px}
+.ammo,.stats,.feed{right:2vw}.ammo span,.ammo small{font-size:20px;color:#ff9953}
+.stats{top:2.8vh}.feed{top:7vh}.feed div{white-space:pre;font:600 14px 'Segoe UI';margin:4px 0}
+.reticle{top:50%;transform:translate(-50%,-50%);font:700 28px/1 monospace;text-shadow:0 0 3px #000}
+.scope{top:50%;transform:translate(-50%,-50%);width:74vh;height:74vh;border-radius:50%;box-shadow:0 0 0 100vw black;border:8px solid #121415}
+.hurt{width:130px;height:130px;border-top:8px solid red;border-radius:50%;top:50%}
+.hint,.dead,progress{position:absolute;top:72%;display:flex;align-items:center;gap:14px;font-size:20px}
+.flash{background:white}.dead{top:63%}.veil{display:grid;place-items:center;background:#0a11169c;overflow:auto;padding:16px}
+.wide{width:min(95vw,940px)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid button{margin:0}
+table{border-collapse:collapse;width:100%;margin-bottom:24px}th,td{text-align:right;padding:10px 4px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}

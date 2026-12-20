@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0-alpha.1",
+  "menu": "apps/client/harbor.png",
+  "procedural": [
+    "apps/client/art.ts",
+    "apps/client/audio.ts",
+    "packages/game-config/maps.ts"
+  ],
+  "arenas": [
+    "Bến cảng 07",
+    "Xưởng đúc",
+    "Phố cao tầng"
+  ]
+}

@@ -13,7 +13,7 @@
     "dev:client": "vite apps/client --host 127.0.0.1",
     "build": "pnpm typecheck && vite build apps/client",
     "start": "node apps/server/main.ts",
-    "lint": "biome lint apps packages tests",
+    "lint": "biome lint apps packages tests --diagnostic-level=warn",
     "fmt": "biome format --write apps packages tests",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
