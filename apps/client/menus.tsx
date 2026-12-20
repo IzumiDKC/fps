@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { ArrowLeft, Check, ChevronRight, Lock, Play, Users, X } from 'lucide-react'
 import { maps, modes } from '../../packages/game-config/index.ts'
 import type { State, Player } from '../../packages/shared/types.ts'
-import { prefs, save, action, session, defaults } from './session.ts'
+import { prefs, save, action, session, defaults, profiles } from './session.ts'
 import { Score } from './Hud.tsx'
 
 export function Panel({
@@ -15,7 +15,7 @@ export function Panel({
   children: React.ReactNode
 }) {
   return (
-    <section>
+    <section className={title === 'Cài đặt' ? 'config' : ''}>
       <button type="button" className="back" onClick={back}>
         <ArrowLeft size={18} /> Quay lại
       </button>
@@ -162,7 +162,7 @@ export function Browser() {
           Vào bằng mã <ChevronRight />
         </button>
       </form>
-      <h3>Phòng công khai · {session.rooms.length}</h3>
+      <h3 className="room-count">Phòng công khai · {session.rooms.length}</h3>
       {session.rooms.length === 0 && <p>Chưa có phòng công khai trên máy chủ này.</p>}
       {session.rooms.map((r) => (
         <button
@@ -190,6 +190,13 @@ export function Lobby({ s, p }: { s: State; p: Player }) {
   if (s.phase === 'end')
     return (
       <Panel title={'Kết quả • ' + s.winner} back={() => action('leave')}>
+        <div className="match-count">
+          {maps[s.map]}{' '}
+          <b>
+            {s.red} — {s.blue}
+          </b>{' '}
+          {modes[s.mode]}
+        </div>
         <Score s={s} />
         {host && (
           <>
@@ -205,7 +212,7 @@ export function Lobby({ s, p }: { s: State; p: Player }) {
     )
   return (
     <Panel title={s.title} back={() => action('leave')}>
-      <h3>
+      <h3 className="room-count">
         Mã phòng <strong>{s.code}</strong> · {modes[s.mode]} · {maps[s.map]}
       </h3>
       {s.players.map((t) => (
@@ -272,6 +279,52 @@ export function Settings() {
         session.warn('Đã lưu cài đặt')
       }}
     >
+      <div className="profiles">
+        {Object.entries(profiles).map(([preset, style]) => (
+          <button
+            key={preset}
+            type="button"
+            aria-pressed={preset === v.preset}
+            onClick={() => update({ ...v, ...style, preset })}
+          >
+            {preset}
+          </button>
+        ))}
+      </div>
+      {(
+        [
+          ['detail', 'Chất lượng bề mặt', ['Thấp', 'Vừa', 'Cao']],
+          ['shadows', 'Bóng đổ', ['Tắt', '1024', '2048', '4096']],
+          ['particles', 'Hiệu ứng hình ảnh', ['Thấp', 'Vừa', 'Cao']],
+        ] as const
+      ).map(([key, text, values]) => (
+        <label key={key}>
+          {text}
+          <select
+            value={v[key]}
+            onChange={(e) => update({ ...v, [key]: Number(e.target.value), preset: 'Custom' })}
+          >
+            {values.map((choice, i) => (
+              <option key={choice} value={i}>
+                {choice}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <label>
+        Lọc bất đẳng hướng
+        <select
+          value={v.aniso}
+          onChange={(e) => update({ ...v, aniso: Number(e.target.value), preset: 'Custom' })}
+        >
+          {[1, 2, 4, 8, 16].map((n) => (
+            <option key={n} value={n}>
+              {n}×
+            </option>
+          ))}
+        </select>
+      </label>
       {(
         [
           ['sensitivity', 'Độ nhạy', 0.1, 4, 0.1],
@@ -281,6 +334,9 @@ export function Settings() {
           ['music', 'Nhạc nền', 0, 100, 1],
           ['scale', 'Độ phân giải (%)', 50, 150, 5],
           ['fps', 'Giới hạn FPS', 30, 240, 10],
+          ['range', 'Tầm nhìn (m)', 60, 125, 1],
+          ['zoom', 'Thu phóng radar (%)', 75, 180, 5],
+          ['opacity', 'Độ rõ radar (%)', 40, 100, 5],
         ] as const
       ).map(([k, label, min, max, step]) => (
         <label key={k}>
@@ -291,7 +347,13 @@ export function Settings() {
             max={max}
             step={step}
             value={v[k]}
-            onChange={(e) => update({ ...v, [k]: +e.target.value })}
+            onChange={(e) =>
+              update({
+                ...v,
+                [k]: +e.target.value,
+                preset: ['scale', 'range'].includes(k) ? 'Custom' : v.preset,
+              })
+            }
           />
         </label>
       ))}
@@ -301,14 +363,26 @@ export function Settings() {
       </label>
       {(
         [
-          ['quality', 'Bóng đổ và khử răng cưa'],
+          ['quality', 'Khử răng cưa MSAA'],
+          ['ao', 'Bóng tiếp xúc vật liệu'],
+          ['rotate', 'Xoay radar'],
           ['showFPS', 'Hiện FPS'],
           ['showPing', 'Hiện ping'],
         ] as const
       ).map(([k, t]) => (
         <label key={k}>
           {t}
-          <input type="checkbox" checked={v[k]} onChange={(e) => update({ ...v, [k]: e.target.checked })} />
+          <input
+            type="checkbox"
+            checked={v[k]}
+            onChange={(e) =>
+              update({
+                ...v,
+                [k]: e.target.checked,
+                preset: ['quality', 'ao'].includes(k) ? 'Custom' : v.preset,
+              })
+            }
+          />
         </label>
       ))}
       {(

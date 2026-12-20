@@ -200,7 +200,7 @@ function App() {
                   >
                     <ScanLine />
                     <div>
-                      Tập luyện<small>Đấu với bot</small>
+                      Tập luyện<small>Bến cảng 07 · 5 bot</small>
                     </div>
                     <ChevronRight />
                   </button>
@@ -229,7 +229,7 @@ function App() {
               {session.status} {online && prefs.showPing && ' · ' + session.ping + ' ms'}
             </span>
             <span>
-              <Radio size={16} /> WEBFPS / ALPHA {VERSION.split('-')[0]}
+              <Radio size={16} /> WEBFPS / {VERSION}
             </span>
           </footer>
         </main>

@@ -47,3 +47,17 @@ p,small,.chat{font:14px/1.5 'Segoe UI',sans-serif;color:#c1cdcd;text-transform:n
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
 .choices .quick small{color:#301a12}
+
+.config{width:min(100%,950px)}.config form{display:grid;grid-template-columns:1fr 1fr;gap:2px 30px}
+.config label{font-size:14px;margin:0;border-bottom:1px solid #ffffff14;min-height:40px}
+.config input,.config select{height:35px;font-size:14px}.config input:not([type=checkbox]),.config select{width:46%}
+.config .row,.profiles{grid-column:1/-1}.profiles,.match-count{display:flex;gap:7px;margin-bottom:13px}
+.profiles button{justify-content:center;min-height:37px;padding:7px}.profiles button[aria-pressed=true]{background:#ee743d;color:#11191d}
+.roster,.result,.room-count,.match-count{background:#26333899;border:1px solid #ffffff18;padding:13px 14px}
+.roster i{border-radius:50%}.match-count{justify-content:space-between;align-items:center}.match-count b{font:700 30px var(--title)}
+.room-count{font:700 18px var(--title);border-left:3px solid var(--accent);letter-spacing:1px}
+.room-count strong{letter-spacing:2px;color:#ffad78}
+.choices button:not(.quick){backdrop-filter:blur(6px);background:linear-gradient(112deg,#101d21f0,#192327bf)}
+.choices button:not(.quick):hover{background:#324245}
+.home .eyebrow{color:#f7e6d9;text-shadow:0 1px 5px #111}
+@media(max-width:940px){.config form{display:block}.profiles button{font-size:17px}}

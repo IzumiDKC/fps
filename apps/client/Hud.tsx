@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Crosshair, Heart, Shield, MousePointer2 } from 'lucide-react'
-import { guns, isShop, isTeams, classes } from '../../packages/game-config/index.ts'
+import { Skull, Heart, Shield, MousePointer2 } from 'lucide-react'
+import { guns, isShop, isTeams, classes, maps, modes } from '../../packages/game-config/index.ts'
 import { level, sites } from '../../packages/game-config/maps.ts'
 import { distance, type State, type Player } from '../../packages/shared/types.ts'
 import { session, prefs, action } from './session.ts'
@@ -36,36 +36,118 @@ export function Score({ s }: { s: State }) {
     </table>
   )
 }
-function Radar({ s, p }: { s: State; p: Player }) {
+function Icon({ kind }: { kind: number }) {
+  const paths = [
+    'M2 15L33 13 35 9 38 9 38 14 90 14 100 18 88 23 38 21 38 26 35 26 33 21 2 22Z',
+    'M24 7H72V15H50L47 22H39L36 32H23L28 16H24ZM39 17H46L45 20H39Z',
+    'M6 9H33V7H60V10H76V13H94V16H74V19H54L56 33H47L45 19H39L35 29H26L30 17H18L6 24Z',
+    'M1 10H28L31 7H40V4H47V8H76L77 5H79V11H98V14H77V17H56L60 29 50 32 45 19H39L36 27H28L32 17H19L1 24Z',
+    'M0 12H31V10H41V7H32V2L41 4H52L60 1V8H49V11H76V13H100V16H69V19H54V26H43V19H32L27 26H20L22 18 0 26Z',
+    'M1 12H31V10H98V14H77V20H50V17H36L33 22H28L27 17 1 26Z',
+    'M42 3H56L64 17 60 19 54 8H51V10Q64 15 55 30H41Q32 14 45 10V7H42Z',
+  ]
   return (
-    <svg className="radar" viewBox="-21 -21 42 42" role="img" aria-label="Radar">
-      {level(s.map).map((b) => (
-        <rect
-          fill="#818882"
-          x={b.x - b.w / 2}
-          y={b.z - b.d / 2}
-          width={b.w}
-          height={b.d}
-          key={b.x + ',' + b.z}
-        />
-      ))}
-      {s.mode === 3 &&
-        sites.map((v, i) => (
-          <text key={v.x} x={v.x} y={v.z} fill="orange" fontSize="4">
-            {i ? 'B' : 'A'}
-          </text>
-        ))}
-      {s.players
-        .filter((t) => t !== p && t.hp && isTeams(s.mode) && p.team === t.team)
-        .map((t) => (
-          <circle key={t.id} cx={t.x} cy={t.z} r=".86" fill="#77e9ff" />
-        ))}
-      <path
-        d="M0 -2L1.3 1.5L0 .8L-1.3 1.5Z"
-        fill="yellow"
-        transform={`translate(${p.x},${p.z}) rotate(${(-p.yaw * 180) / Math.PI})`}
-      />
+    <svg className="weapon" aria-hidden="true" viewBox="0 0 100 35">
+      <path fillRule="evenodd" fill="currentColor" d={paths[kind]} />
     </svg>
+  )
+}
+function Radar({ s, p }: { s: State; p: Player }) {
+  const theta = (p.yaw * 180) / Math.PI,
+    rotation = prefs.rotate ? theta : 0,
+    scale = prefs.zoom / 100
+  return (
+    <svg
+      className="radar"
+      viewBox="-25 -25 50 50"
+      role="img"
+      aria-label="Radar"
+      style={{ opacity: prefs.opacity / 100 }}
+    >
+      <defs>
+        <clipPath id="rim">
+          <circle r="23.4" />
+        </clipPath>
+        <linearGradient id="cone" x1="0" y1="0" x2="0" y2="1">
+          <stop stopColor="#fff" stopOpacity="0" />
+          <stop offset="1" stopColor="#fff" stopOpacity=".46" />
+        </linearGradient>
+      </defs>
+      <circle r="24" fill="#0c191eef" stroke="#fbf8e0" strokeWidth=".18" />
+      <g clipPath="url(#rim)">
+        <g transform={'rotate(' + rotation + ') scale(' + scale + ') translate(' + -p.x + ' ' + -p.z + ')'}>
+          <rect x="-20" y="-20" width="40" height="40" fill="#536368" />
+          {level(s.map).map((b) => (
+            <rect
+              fill={b.mat === 'steel' ? '#23393e' : '#1c292d'}
+              stroke="#92a4a8"
+              strokeWidth=".16"
+              x={b.x - b.w / 2}
+              y={b.z - b.d / 2}
+              width={b.w}
+              height={b.d}
+              key={b.x + ',' + b.z}
+            />
+          ))}
+          {s.mode === 3 &&
+            sites.map((v, i) => (
+              <g key={v.x} transform={'translate(' + v.x + ' ' + v.z + ') rotate(' + -rotation + ')'}>
+                <circle r="2.9" fill="#dc6a24" />
+                <text y="1.4" textAnchor="middle" fill="white" fontSize="4.2">
+                  {i ? 'B' : 'A'}
+                </text>
+              </g>
+            ))}
+          {s.players
+            .filter((t) => t !== p && t.hp && isTeams(s.mode) && p.team === t.team)
+            .map((t) => (
+              <path
+                key={t.id}
+                transform={'translate(' + t.x + ' ' + t.z + ') rotate(' + (-t.yaw * 180) / Math.PI + ')'}
+                d="M0 -1.6L1.2 1L0 .6L-1.2 1Z"
+                fill="#75e6ff"
+                stroke="#0b2129"
+                strokeWidth=".32"
+              />
+            ))}
+        </g>
+        <g transform={'rotate(' + (rotation - theta) + ')'}>
+          <path d="M0 0L-9 -11Q0 -18 9 -11Z" fill="url(#cone)" />
+          <path d="M0 -2.1L1.65 1.6L0 .92L-1.65 1.6Z" fill="#ffd566" stroke="#302710" strokeWidth=".26" />
+        </g>
+      </g>
+      <g transform={'rotate(' + rotation + ')'}>
+        <circle cy="-21" r="2.38" fill="#111d22" />
+        <text
+          textAnchor="middle"
+          y="-19.8"
+          fontSize="3.5"
+          transform={'rotate(' + -rotation + ' 0 -21)'}
+          fill="#f9f5e9"
+        >
+          N
+        </text>
+      </g>
+    </svg>
+  )
+}
+function Feed({ s }: { s: State }) {
+  const color = (name: string) => (s.players.find((t) => t.name === name)?.team ? '#94d9ff' : '#ffac82')
+  return (
+    <div className="feed">
+      {s.feed.map((str, i) => {
+        const [actor, weapon = '', target] = str.split('   ')
+        const gun = guns.find((g) => weapon.startsWith(g.name))
+        return (
+          <div key={str + s.feed.slice(i).filter((v) => v === str).length}>
+            <b style={{ color: color(actor) }}>{actor}</b>
+            {gun ? <Icon kind={gun.kind} /> : weapon}
+            {weapon.includes('✦') && <Skull size={15} />}
+            <b style={{ color: color(target) }}>{target}</b>
+          </div>
+        )
+      })}
+    </div>
   )
 }
 export function Game({ s, p }: { s: State; p: Player }) {
@@ -84,15 +166,18 @@ export function Game({ s, p }: { s: State; p: Player }) {
           if (!ctrl.signal.aborted) set('enter')
         })
         .catch((e) => {
+          if (ctrl.signal.aborted) return
+          ctrl.abort()
           console.error(e)
           set('failed')
         })
     return () => ctrl.abort()
   }, [])
+  const view = p.hp ? p : (s.players.find((v) => v.hp && (s.mode !== 3 || v.team === p.team)) ?? p)
   const t = Math.max(0, Math.ceil(s.time)),
-    item = p.bag[p.hand],
+    item = view.bag[view.hand],
     g = item ? guns[item.gun] : undefined
-  const scope = g?.kind === 4 && p.aim
+  const scope = g?.kind === 4 && view.aim
   const resume = () => {
     set('enter')
     ref.current?.click()
@@ -106,7 +191,7 @@ export function Game({ s, p }: { s: State; p: Player }) {
     <div className="game">
       <canvas ref={ref} aria-label="Trận đấu 3D" />
       <div className="hud">
-        <Radar s={s} p={p} />
+        <Radar s={s} p={view} />
         <div className="stats">
           {prefs.showFPS && `${ref.current?.dataset.fps ?? '–'} FPS  `}
           {prefs.showPing && `${session.ping} MS`}
@@ -126,11 +211,7 @@ export function Game({ s, p }: { s: State; p: Player }) {
             : 'MỤC TIÊU ' + s.limit}
         </div>
         {s.progress > 0 && <progress value={s.progress} max="1" />}
-        <div className="feed">
-          {s.feed.map((str, i) => (
-            <div key={str + (s.feed.length - i)}>{str}</div>
-          ))}
-        </div>
+        <Feed s={s} />
         <div className="life">
           <Heart />
           {p.hp}
@@ -142,24 +223,36 @@ export function Game({ s, p }: { s: State; p: Player }) {
           {s.drops.some((d) => distance(p, d) < 2) ? 'F NHẶT VŨ KHÍ' : free ? 'B  /  TRANG BỊ' : ''}
         </div>
         <div className="ammo">
-          <small>{p.load ? 'ĐANG NẠP' : g?.name}</small>
-          {item?.gun ? item.ammo : '∞'} <span>/ {item?.reserve}</span>
+          {g && <Icon kind={g.kind} />}
+          <small>{view.load ? 'ĐANG NẠP' : g?.name}</small>
+          {item?.gun ? item.ammo : '∞'} {!!item?.gun && <span>/ {item?.reserve}</span>}
         </div>
-        {scope && <div className="scope" />}
+        {scope && (
+          <div className="scope">
+            <i />
+            <i />
+          </div>
+        )}
         <div className="reticle" style={{ color: prefs.cross }}>
-          {s.tick - p.hit < 7 ? '×' : '+'}
+          {p.hit > 0 && s.tick - p.hit < 7 ? '×' : '+'}
         </div>
-        {s.tick - p.hurt < 18 && (
+        {p.hurt > 0 && s.tick - p.hurt < 18 && (
           <div className="hurt" style={{ transform: `translate(-50%,-50%) rotate(${p.yaw - p.from}rad)` }} />
         )}
         {!p.hp && (
-          <div className="dead">{tactical ? 'CHẾ ĐỘ QUAN SÁT' : `HỒI SINH SAU ${Math.ceil(p.dead)}`}</div>
+          <div className="dead">
+            {tactical ? 'ĐANG XEM · ' + view.name : `HỒI SINH SAU ${Math.ceil(p.dead)}`}
+          </div>
         )}
         {p.flash > 0 && <div className="flash" style={{ opacity: Math.min(1, p.flash * 1.4) }} />}
       </div>
       {(page === 'loading' || page === 'failed') && (
         <div className="veil">
           <section>
+            <div className="eyebrow">
+              {maps[s.map]} / {modes[s.mode]}
+            </div>
+            {page === 'loading' && <div className="loading" />}
             <h2>{page === 'failed' ? 'Không mở được WebGL2' : 'Đang tải bản đồ…'}</h2>
             <button type="button" onClick={() => action('leave')}>
               Rời phòng
@@ -175,6 +268,9 @@ export function Game({ s, p }: { s: State; p: Player }) {
       {page === 'pause' && (
         <div className="veil">
           <section>
+            <div className="eyebrow">
+              {maps[s.map]} / {modes[s.mode]}
+            </div>
             <h2>Menu trận đấu</h2>
             <p>
               Trận vẫn tiếp diễn. WASD di chuyển, Shift đi bộ, C ngồi, Space nhảy. Chuột trái bắn, chuột phải
@@ -205,7 +301,7 @@ export function Game({ s, p }: { s: State; p: Player }) {
                     resume()
                   }}
                 >
-                  <Crosshair size={17} />
+                  <Icon kind={gun.kind} />
                   {gun.name}
                   <small>{tactical ? '$' + gun.price : classes[gun.kind]}</small>
                 </button>
@@ -220,6 +316,8 @@ export function Game({ s, p }: { s: State; p: Player }) {
       {page === 'score' && (
         <div className="veil">
           <section>
+            <div className="eyebrow">{maps[s.map]}</div>
+            <h2>{modes[s.mode]}</h2>
             <Score s={s} />
           </section>
         </div>
