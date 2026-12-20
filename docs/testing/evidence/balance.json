@@ -1,0 +1,249 @@
+{
+  "session": "1a9bbc35-3ccc-4517-8268-0667d37f0563",
+  "date": "2026-12-20T08:30:44.340Z",
+  "data": [
+    {
+      "arena": "Bến cảng 07",
+      "spawnSightlines": 15,
+      "routes": [
+        [
+          {
+            "team": 0,
+            "x": -12,
+            "gridLength": 36,
+            "minimumSeconds": 6.987577639751553
+          },
+          {
+            "team": 0,
+            "x": 12,
+            "gridLength": 36,
+            "minimumSeconds": 6.987577639751553
+          }
+        ],
+        [
+          {
+            "team": 1,
+            "x": -12,
+            "gridLength": 22,
+            "minimumSeconds": 4.270186335403727
+          },
+          {
+            "team": 1,
+            "x": 12,
+            "gridLength": 22,
+            "minimumSeconds": 4.270186335403727
+          }
+        ]
+      ],
+      "matches": [
+        {
+          "name": "Tập luyện",
+          "ticks": 293,
+          "timeSeconds": 7.325,
+          "rounds": 1,
+          "winner": "Kilo",
+          "kills": 5,
+          "peak": 0.014010989421221892
+        },
+        {
+          "name": "Tự do",
+          "ticks": 305,
+          "timeSeconds": 7.625,
+          "rounds": 1,
+          "winner": "Rook",
+          "kills": 10,
+          "peak": 0.01374578834773274
+        },
+        {
+          "name": "Đấu đội",
+          "ticks": 233,
+          "timeSeconds": 5.825,
+          "rounds": 1,
+          "winner": "Đội Đỏ",
+          "kills": 5,
+          "peak": 0.013136608192580751
+        },
+        {
+          "name": "Đặt thiết bị",
+          "ticks": 3174,
+          "timeSeconds": 79.35000000000001,
+          "rounds": 5,
+          "winner": "Đội Xanh",
+          "kills": 24,
+          "peak": 0.03
+        },
+        {
+          "name": "Đấu tay đôi",
+          "ticks": 275,
+          "timeSeconds": 6.875,
+          "rounds": 1,
+          "winner": "Vega",
+          "kills": 3,
+          "peak": 0.012095086808840277
+        }
+      ]
+    },
+    {
+      "arena": "Xưởng đúc",
+      "spawnSightlines": 15,
+      "routes": [
+        [
+          {
+            "team": 0,
+            "x": -12,
+            "gridLength": 36,
+            "minimumSeconds": 6.987577639751553
+          },
+          {
+            "team": 0,
+            "x": 12,
+            "gridLength": 36,
+            "minimumSeconds": 6.987577639751553
+          }
+        ],
+        [
+          {
+            "team": 1,
+            "x": -12,
+            "gridLength": 22,
+            "minimumSeconds": 4.270186335403727
+          },
+          {
+            "team": 1,
+            "x": 12,
+            "gridLength": 22,
+            "minimumSeconds": 4.270186335403727
+          }
+        ]
+      ],
+      "matches": [
+        {
+          "name": "Tập luyện",
+          "ticks": 287,
+          "timeSeconds": 7.175000000000001,
+          "rounds": 1,
+          "winner": "Echo",
+          "kills": 4,
+          "peak": 0.013140341872058342
+        },
+        {
+          "name": "Tự do",
+          "ticks": 179,
+          "timeSeconds": 4.4750000000000005,
+          "rounds": 1,
+          "winner": "Echo",
+          "kills": 6,
+          "peak": 0.013288377326971385
+        },
+        {
+          "name": "Đấu đội",
+          "ticks": 133,
+          "timeSeconds": 3.325,
+          "rounds": 1,
+          "winner": "Đội Xanh",
+          "kills": 3,
+          "peak": 0.012099939457839354
+        },
+        {
+          "name": "Đặt thiết bị",
+          "ticks": 1523,
+          "timeSeconds": 38.075,
+          "rounds": 3,
+          "winner": "Đội Xanh",
+          "kills": 11,
+          "peak": 0.03
+        },
+        {
+          "name": "Đấu tay đôi",
+          "ticks": 295,
+          "timeSeconds": 7.375,
+          "rounds": 1,
+          "winner": "Vega",
+          "kills": 3,
+          "peak": 0.014477565587440039
+        }
+      ]
+    },
+    {
+      "arena": "Phố cao tầng",
+      "spawnSightlines": 9,
+      "routes": [
+        [
+          {
+            "team": 0,
+            "x": -12,
+            "gridLength": 36,
+            "minimumSeconds": 6.987577639751553
+          },
+          {
+            "team": 0,
+            "x": 12,
+            "gridLength": 36,
+            "minimumSeconds": 6.987577639751553
+          }
+        ],
+        [
+          {
+            "team": 1,
+            "x": -12,
+            "gridLength": 22,
+            "minimumSeconds": 4.270186335403727
+          },
+          {
+            "team": 1,
+            "x": 12,
+            "gridLength": 22,
+            "minimumSeconds": 4.270186335403727
+          }
+        ]
+      ],
+      "matches": [
+        {
+          "name": "Tập luyện",
+          "ticks": 357,
+          "timeSeconds": 8.925,
+          "rounds": 1,
+          "winner": "Kilo",
+          "kills": 6,
+          "peak": 0.03
+        },
+        {
+          "name": "Tự do",
+          "ticks": 286,
+          "timeSeconds": 7.15,
+          "rounds": 1,
+          "winner": "Rook",
+          "kills": 10,
+          "peak": 0.013667092194082214
+        },
+        {
+          "name": "Đấu đội",
+          "ticks": 201,
+          "timeSeconds": 5.025,
+          "rounds": 1,
+          "winner": "Đội Xanh",
+          "kills": 3,
+          "peak": 0.013136608192580751
+        },
+        {
+          "name": "Đặt thiết bị",
+          "ticks": 5812,
+          "timeSeconds": 145.3,
+          "rounds": 3,
+          "winner": "Đội Xanh",
+          "kills": 7,
+          "peak": 0.03
+        },
+        {
+          "name": "Đấu tay đôi",
+          "ticks": 362,
+          "timeSeconds": 9.05,
+          "rounds": 1,
+          "winner": "Vega",
+          "kills": 3,
+          "peak": 0.012086720105144194
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+WebFPS 0.1.0-alpha.1    9198c0d    Windows x64
+2026-12-20 Asia/Saigon
+verify.ps1 exit 0
+Checked 33 files in 17ms. No fixes applied.
+ Test Files  6 passed (6)
+      Tests  30 passed (30)
+   Start at  15:29:41
+   Duration  6.72s (tests 84%, import 14%, transform 1%)
+SQL rehearsal 7a882eaede5b496bb18309aec2024375 source=WebFPS_Test_7a882eaede5b496bb18309aec2024375 clone=WebFPS_Clone_7a882eaede5b496bb18309aec2024375 file=D:\SQLDATA\Backup\fps-7a882eaede5b496bb18309aec2024375.bak
+Test session F:\BVUB\Game\half life\.test-runs\fps-Y87Hnb pid 8316 http://127.0.0.1:57639
+Verified unavailable catalog, restart, concurrent replay and markers
+Removed F:\BVUB\Game\half life\.test-runs\fps-Y87Hnb
+Verified migrations, duplicate, rollback, Unicode, offset, COPY_ONLY, VERIFYONLY, restore, CHECKDB and 8 table digests
+Absent WebFPS_Clone_7a882eaede5b496bb18309aec2024375
+Absent WebFPS_Test_7a882eaede5b496bb18309aec2024375
+Absent D:\SQLDATA\Backup\fps-7a882eaede5b496bb18309aec2024375.bak
+Test session F:\BVUB\Game\half life\.test-runs\fps-dlzHws pid 18060 http://127.0.0.1:57642
+Removed F:\BVUB\Game\half life\.test-runs\fps-dlzHws
+Test session F:\BVUB\Game\half life\.test-runs\fps-UUEFcL pid 24540 http://127.0.0.1:62727
+Removed F:\BVUB\Game\half life\.test-runs\fps-UUEFcL
+Post-run
+cleanup-test.ps1 exit 0, .test-runs absent
+SQL Server returned WebFPS only, 0 sessions with Application Name WebFPS.
+WebFPS schema 1. No results, matches, players, audit or test data in application DB.
+Local listener and process check returned no matching test servers or browser profiles.
+ops-e21b1ecd752f4fd3b55d40f1f5427759  PID 17584 / 17564  127.0.0.1:32147  /health and /notices.txt 200. stop-server.ps1 confirmed exit.
+Additional short soak on earlier build: fps-Hnr4gh, PID 10200, port 51105, 90.117s, 1802 snapshots, closed and removed.
+Tests do not claim 2h, Internet or multi-machine LAN validation.

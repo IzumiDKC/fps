@@ -1,0 +1,190 @@
+{
+  "session": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-dlzHws",
+  "date": "2026-12-20T08:30:35.905Z",
+  "reports": [
+    {
+      "name": "chrome",
+      "version": "159.0.8154.108",
+      "menu": {
+        "w": 1366,
+        "h": 768,
+        "colors": 4599
+      },
+      "load": 70.19999998807907,
+      "room": {
+        "w": 1366,
+        "h": 768,
+        "colors": 2610
+      },
+      "game": {
+        "w": 1366,
+        "h": 768,
+        "colors": 1199
+      },
+      "sizes": [
+        {
+          "w": 1920,
+          "h": 1080,
+          "colors": 1560
+        },
+        {
+          "w": 2560,
+          "h": 1440,
+          "colors": 2113
+        },
+        {
+          "w": 3440,
+          "h": 1440,
+          "colors": 2254
+        }
+      ],
+      "metrics": {
+        "width": 1920,
+        "height": 1080,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F9D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "glError": 0,
+        "renders": "120",
+        "draw": "22",
+        "triangles": "17888",
+        "raf": 119.48207768763469,
+        "p95": 8.5,
+        "p99": 8.5,
+        "low": 71.42857142857143,
+        "average": 119.00612458298062,
+        "samples": 239
+      },
+      "qhd": {
+        "width": 2560,
+        "height": 1440,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F9D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "glError": 0,
+        "renders": "120",
+        "draw": "22",
+        "triangles": "17888",
+        "raf": 120.14557056397175,
+        "p95": 8.5,
+        "p99": 8.600000000000364,
+        "low": 116.27906976743694,
+        "average": 119.99601672973503,
+        "samples": 241
+      },
+      "errors": []
+    },
+    {
+      "name": "msedge",
+      "version": "159.0.4402.72",
+      "menu": {
+        "w": 1366,
+        "h": 768,
+        "colors": 4599
+      },
+      "load": 91.69999998807907,
+      "room": {
+        "w": 1366,
+        "h": 768,
+        "colors": 2617
+      },
+      "game": {
+        "w": 1366,
+        "h": 768,
+        "colors": 1199
+      },
+      "sizes": [
+        {
+          "w": 1920,
+          "h": 1080,
+          "colors": 1560
+        }
+      ],
+      "metrics": {
+        "width": 1920,
+        "height": 1080,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F9D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "glError": 0,
+        "renders": "120",
+        "draw": "22",
+        "triangles": "17888",
+        "raf": 120.12760442770613,
+        "p95": 8.400000000000546,
+        "p99": 8.5,
+        "low": 117.18749999999834,
+        "average": 119.99601672973508,
+        "samples": 241
+      },
+      "qhd": {
+        "width": 2560,
+        "height": 1440,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F9D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "glError": 0,
+        "renders": "120",
+        "draw": "22",
+        "triangles": "17888",
+        "raf": 120.42774335470499,
+        "p95": 8.5,
+        "p99": 8.5,
+        "low": 117.6470588235294,
+        "average": 119.99601672973513,
+        "samples": 241
+      },
+      "errors": []
+    },
+    {
+      "name": "firefox",
+      "version": "162.0.1",
+      "menu": {
+        "w": 1366,
+        "h": 768,
+        "colors": 4613
+      },
+      "load": 251,
+      "room": {
+        "w": 1366,
+        "h": 768,
+        "colors": 2641
+      },
+      "game": {
+        "w": 1366,
+        "h": 768,
+        "colors": 1199
+      },
+      "sizes": [
+        {
+          "w": 1920,
+          "h": 1080,
+          "colors": 1535
+        }
+      ],
+      "metrics": {
+        "width": 1920,
+        "height": 1080,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+        "glError": 0,
+        "renders": "53",
+        "draw": "22",
+        "triangles": "17888",
+        "raf": 61.498784903040246,
+        "p95": 33.18000000000029,
+        "p99": 41.35999999999876,
+        "low": 24.08477842003881,
+        "average": 61.09780536683124,
+        "samples": 125
+      },
+      "qhd": {
+        "width": 2560,
+        "height": 1440,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+        "glError": 0,
+        "renders": "42",
+        "draw": "22",
+        "triangles": "17888",
+        "raf": 44.31652956759016,
+        "p95": 33.340000000000146,
+        "p99": 42.95999999999913,
+        "low": 23.277467411546098,
+        "average": 44.259102622105914,
+        "samples": 90
+      },
+      "errors": []
+    }
+  ]
+}

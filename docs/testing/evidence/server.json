@@ -1,0 +1,65 @@
+{
+  "id": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-UUEFcL",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "ram": 25521606656,
+  "node": "v24.12.0",
+  "date": "2026-12-20T08:30:43.134Z",
+  "reports": [
+    {
+      "size": 10,
+      "elapsed": 401.7979,
+      "cpuUs": {
+        "user": 281000,
+        "system": 0
+      },
+      "simulationTicks": 2400,
+      "meanMs": 0.14839241666666683,
+      "p95": 0.3341000000000349,
+      "p99": 0.6537000000000717,
+      "peak": 7.751300000000015,
+      "heap": 35789432,
+      "rawStateBytes": 6915.253333333333
+    },
+    {
+      "size": 16,
+      "elapsed": 727.4461,
+      "cpuUs": {
+        "user": 438000,
+        "system": 31000
+      },
+      "simulationTicks": 2400,
+      "meanMs": 0.2714785000000022,
+      "p95": 0.555599999999913,
+      "p99": 0.848700000000008,
+      "peak": 5.233500000000049,
+      "heap": 37449944,
+      "rawStateBytes": 10843.271666666667
+    }
+  ],
+  "network": {
+    "seconds": 5.0319722,
+    "rtts": [
+      1,
+      1,
+      1,
+      2,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "snapshots": 105,
+    "meanBytes": 5992.333333333333,
+    "totalBytes": 629195,
+    "eventLoopDelayP99ms": 20.267007
+  }
+}

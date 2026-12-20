@@ -1,0 +1,70 @@
+{
+  "session": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-RyHU2V",
+  "date": "2026-12-20T08:18:13.950Z",
+  "reports": [
+    {
+      "name": "chrome",
+      "version": "159.0.8154.108",
+      "menu": {
+        "w": 1366,
+        "h": 768,
+        "colors": 4599
+      },
+      "load": 1307.0999999642372,
+      "room": {
+        "w": 1366,
+        "h": 768,
+        "colors": 2608
+      },
+      "game": {
+        "w": 1366,
+        "h": 768,
+        "colors": 619
+      },
+      "sizes": [
+        {
+          "w": 1920,
+          "h": 1080,
+          "colors": 806
+        },
+        {
+          "w": 2560,
+          "h": 1440,
+          "colors": 1079
+        },
+        {
+          "w": 3440,
+          "h": 1440,
+          "colors": 1236
+        }
+      ],
+      "metrics": {
+        "width": 1920,
+        "height": 1080,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F9D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "glError": 0,
+        "renders": "120",
+        "draw": "27",
+        "triangles": "26264",
+        "raf": 118.30479708269812,
+        "p95": 8.5,
+        "p99": 8.600000000000364,
+        "low": 116.27906976743694
+      },
+      "qhd": {
+        "width": 2560,
+        "height": 1440,
+        "gpu": "ANGLE (NVIDIA, NVIDIA GeForce GTX 1650 (0x00001F9D) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "glError": 0,
+        "renders": "120",
+        "draw": "27",
+        "triangles": "26264",
+        "raf": 120.39164751795141,
+        "p95": 8.400000000001455,
+        "p99": 8.5,
+        "low": 117.6470588235294
+      },
+      "errors": []
+    }
+  ]
+}

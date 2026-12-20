@@ -1,0 +1,7 @@
+# Luật alpha
+40 bước/giây. Vận tốc cơ sở 5,6 m/s nhân hệ số vũ khí. Đi chậm 57%, ngồi 41%, nhảy 7 m/s. Capsule bán kính 0,31, đứng cao 1,78, ngồi cao 1,18. Bậc tối đa cấu hình 0,32 m. Server xác nhận di chuyển, băng, dự trữ, đổi súng, bắn, xuyên thùng gỗ và vùng trúng. Đầu nhân 3,6, phần dưới nhân 0,72. Giáp hấp thụ một phần. Chưa có hitbox xương chi tiết.
+
+- Tập luyện và Tự do tính hạ gục cá nhân. Đấu đội tính điểm mỗi đội. Đấu tay đôi giới hạn 2 vị trí. Hồi sinh sau 2,5 giây. Hết thời gian hoặc chạm điểm thì hiện kết quả.
+- Đặt thiết bị có 5 giây chuẩn bị, 90 giây hành động. Mua 21 giây đầu gần spawn. Mỗi người tấn công đều có thể đặt một thiết bị chung ở A/B, bộ đếm sau đặt 32 giây. Phòng thủ gỡ hoặc giữ hết giờ trước đặt. Diệt hết tấn công sau đặt vẫn phải gỡ. Đội thắng đủ vòng kết thúc trận, đổi bên sau số vòng bằng mục tiêu thắng. Người chết xem đồng đội.
+- Bản đồ Bến cảng 07, Xưởng đúc và Phố cao tầng có biên 40×40 m, vật cản, hai điểm mục tiêu, sơ đồ và đường thay thế. Dùng lưới ô vuông BFS sinh từ vật cản cho bot. Không hỗ trợ điều hướng nhiều tầng. Bot xét góc nhìn, khói, che chắn, thời gian phản ứng và vị trí cuối thấy mục tiêu.
+- Dữ liệu 18 món tại packages/game-config/index.ts, gồm 1 dao, 3 súng ngắn, 3 tiểu liên, 4 súng trường, 2 bắn tỉa, 2 shotgun và 3 lựu đạn. Hiệu ứng khói 9 giây, choáng phụ thuộc hướng, nổ xét khoảng cách. Hình học hiện theo họ súng, chưa phải 18 model cuối cùng.

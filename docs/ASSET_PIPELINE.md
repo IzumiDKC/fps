@@ -1,0 +1,2 @@
+# Tài nguyên
+Manifest assets/manifest.json cùng phiên bản ứng dụng. Hình nền tải cùng menu. Vite chia engine, Rapier và Three sang chunk tải lúc vào trận. Chỉ sinh hình học map đang chơi. Hình khối tĩnh gom geometry, phần động thu hồi khi thay thế và thoát. Mọi vật cản đi qua level(map) để đồng bộ hiển thị, nav và physics. Khi thêm asset ghi nguồn, phiên bản và giấy phép, chạy build và so lại ảnh chuẩn. Không đưa file thương mại vào repo.

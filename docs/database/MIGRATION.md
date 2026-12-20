@@ -1,0 +1,7 @@
+# Di chuyển
+1. Kiểm tra hai máy với db:check, edition, version, compatibility, collation, dung lượng dữ liệu và log, quyền thư mục, service account, certificate. Không restore từ SQL mới sang bản cũ hơn. Chụp db:status và db:verify.
+2. Dừng writer hoặc tạo bản thử COPY_ONLY trước và lập lịch dừng cho đối chiếu cuối. Xác minh backup, restore vào clone chưa tồn tại. Dùng tên WebFPS_Clone_<id>. Không chạy app thật vào clone.
+3. Kiểm tra CHECKDB, lịch sử và digest từng migration. So số dòng và SHA-256 JSON theo thứ tự khóa của 8 bảng. So thêm sys.indexes, sys.index_columns, sys.key_constraints, sys.foreign_keys, sys.identity_columns, sys.sequences, quyền EXECUTE/SELECT/INSERT/UPDATE, SID login/user mapping. Có thể phải tạo mapping trên đích theo quy trình DBA. Không tự gán sysadmin.
+4. Xác nhận Unicode, datetimeoffset, UTC, transaction, GUID trùng, smoke app và integration trên bản sao riêng. Tách thư mục dữ liệu và port. Script tự động hiện kiểm chứng hai clone trên một máy. Di chuyển liên máy còn phải diễn tập.
+5. Ngừng toàn bộ ghi, xác nhận không có .json chờ .sent ngoại trừ profiles.json. Backup cuối và so sánh lại. Di chuyển .runtime/store, đổi cấu hình và nhập secret mới trên máy đích. Chỉ mở đích sau khi xác nhận nguồn không ghi. Theo dõi lỗi, độ trễ và số trận. Bảo toàn nguồn.
+6. Nếu đổi DBMS cần DAL riêng, chuyển kiểu dữ liệu và kiểm chứng transaction, idempotency, collation, script mới. Không chỉ sửa connection string.

@@ -1,7 +1,13 @@
 ﻿# Backlog theo tính năng
-Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riêng. Mỗi dòng là một tiêu chí kiểm thử trong bối cảnh đề mục, áp dụng thêm điều kiện mục 20. Trạng thái triển khai từng nhóm trong PROJECT_STATE.md và báo cáo.
+Các ô trống chưa đạt toàn bộ Definition of Done, kể cả chức năng đã có trong alpha. Xem PROJECT_STATE.md, báo cáo release và ROADMAP.md cho trạng thái triển khai, bằng chứng và phiên bản đích.
 ## 7. DATABASE VÀ BẢO TOÀN DỮ LIỆU
+
+
+
 ### 7.1. Database hiện tại
+
+Dùng SQL Authentication đúng instance. Kiểm tra từng vị trí dưới đây không chứa secret. Chỉ DPAPI hoặc biến môi trường ở backend được chứa thông tin đăng nhập.
+
 - [ ] Source code.
 - [ ] Git.
 - [ ] AGENTS.md.
@@ -14,6 +20,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Command history.
 - [ ] Handoff file.
 ### 7.2. Thiết kế lưu trữ
+
+Với mỗi loại dữ liệu, ghi Unicode, đọc lại sau restart, kiểm tra ràng buộc và replay GUID hai lần không thay tổng. Nghiệm thu cần cả ứng dụng và SQL, không chỉ DDL.
+
 - [ ] Player profiles.
 - [ ] Account identities.
 - [ ] Player settings.
@@ -31,12 +40,18 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Administrative audit logs.
 - [ ] Schema version.
 ### 7.3. Database migration
+
+Mỗi đích SQL tương thích phải qua clone, đối chiếu schema, khóa và dữ liệu, một writer khi cắt chuyển. Đổi DBMS phải có adapter riêng.
+
 - [ ] SQL Server Express sang SQL Server khác.
 - [ ] Máy local sang server nội bộ.
 - [ ] Server nội bộ sang VPS.
 - [ ] SQL Server sang môi trường cloud tương thích.
 - [ ] Sang hệ quản trị khác nếu phát sinh nhu cầu sau này.
 ### 7.4. Backup, restore và di chuyển
+
+Mỗi lệnh phải chạy đúng trên clone, báo lỗi khi tham số hoặc quyền sai, không ghi đè nguồn. Tài liệu phải dùng được khi dựng từ bản sạch.
+
 - [ ] db:check
 - [ ] db:status
 - [ ] db:migrate
@@ -53,7 +68,13 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] docs/database/BACKUP_RESTORE.md
 - [ ] docs/database/DISASTER_RECOVERY.md
 ## 8. GAMEPLAY REQUIREMENTS
+
+
+
 ### 8.1. FPS Character Controller
+
+Chạy cùng chuỗi input tại 30/60/120 FPS, đối chiếu server trong sai số 0,05 m, không xuyên tường hoặc đứng dưới trần thấp.
+
 - [ ] WASD movement.
 - [ ] Mouse look.
 - [ ] Pointer Lock.
@@ -73,6 +94,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Movement speed theo trạng thái.
 - [ ] Movement speed theo vũ khí khi phù hợp.
 ### 8.2. Combat System
+
+Kiểm tra từng món ở băng đầy, cạn, đang nạp, đổi và thả. Xác nhận sát thương bằng snapshot hai trình duyệt, đối chiếu giáp, khoảng cách và vật cản.
+
 - [ ] First-person weapon viewmodel.
 - [ ] Third-person weapon representation.
 - [ ] Hitscan.
@@ -111,6 +135,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] 2 shotguns.
 - [ ] 3 grenade types.
 ### 8.3. Animation
+
+Ghi ảnh góc nhìn người chơi và đối thủ trong mỗi trạng thái. Không xuyên camera, chuyển trạng thái khớp sự kiện server.
+
 - [ ] Idle.
 - [ ] Equip.
 - [ ] Fire.
@@ -125,10 +152,16 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Recoil animation.
 - [ ] Camera feedback.
 ### 8.4. Grenade System
+
+Đối chiếu hai client về quỹ đạo, thời điểm và bán kính. Mỗi loại phải có ca gần, xa và khuất.
+
 - [ ] Explosive grenade.
 - [ ] Smoke grenade.
 - [ ] Flash grenade.
 ### 8.5. Game Modes
+
+Mỗi mode chạy trên ba map tới kết quả và restart. Từng điều kiện thắng tactical phải cho một kết quả, đổi bên và ghi điểm đúng.
+
 - [ ] Free For All Deathmatch.
 - [ ] Team Deathmatch.
 - [ ] Tactical Demolition.
@@ -152,6 +185,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Spectator.
 - [ ] Configurable match rules.
 ### 8.6. Bot AI
+
+Bot phải đến đích từ cả hai spawn, dừng bắn khi mất tầm nhìn, chọn mục tiêu hợp lệ theo đội và hoàn thành nhiệm vụ trong trận có người thật.
+
 - [ ] Navigation mesh.
 - [ ] Pathfinding.
 - [ ] Target detection.
@@ -168,6 +204,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Team awareness.
 - [ ] Objective awareness.
 ### 8.7. Maps
+
+Đo đường đi, sightline, vị trí sinh, tần suất thắng mỗi bên. Map chỉ được nghiệm thu sau kiểm tra người thật và thay toàn bộ graybox.
+
 - [ ] Industrial Warehouse.
 - [ ] Urban District.
 - [ ] Cargo Terminal.
@@ -185,6 +224,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Minimap.
 - [ ] Map boundaries.
 ## 9. MULTIPLAYER ARCHITECTURE
+
+Dùng ma trận mục 17 của chỉ thị. Mỗi kịch bản yêu cầu đúng một nhân vật và kết quả mỗi ID, state tách biệt và kết nối được thu hồi.
+
 - [ ] Player position.
 - [ ] Player velocity.
 - [ ] Health.
@@ -227,6 +269,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Server restart.
 - [ ] Database unavailable.
 ## 10. LOBBY VÀ ROOM MANAGEMENT
+
+Thử với host, khách và phiên bị rớt. Thao tác hợp lệ phải cập nhật đúng phòng, sai quyền bị server từ chối, không lộ tin đội khác.
+
 - [ ] Nickname.
 - [ ] Guest mode.
 - [ ] Persistent player profile.
@@ -254,6 +299,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Scoreboard.
 - [ ] Match history.
 ## 11. UI/UX VÀ ĐỒ HỌA
+
+Thao tác bằng chuột, bàn phím và resize trên ba trình duyệt. Kiểm chứng từng màn hình và setting khi tải lại. Kiểm tra ảnh và console.
+
 - [ ] Loading screen.
 - [ ] Main menu.
 - [ ] Profile.
@@ -300,6 +348,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Show FPS.
 - [ ] Show ping.
 ## 12. AUDIO VÀ VISUAL EFFECTS
+
+Xác minh từng hiệu ứng tại nguồn và phía người nghe, thay đổi theo vị trí và âm lượng, giải phóng node sau khi thoát.
+
 - [ ] Spatial audio.
 - [ ] Footstep sounds.
 - [ ] Surface-based footsteps.
@@ -317,6 +368,9 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Smoke effects.
 - [ ] Dynamic feedback.
 ## 13. PERFORMANCE TARGETS
+
+Ghi cấu hình và điều kiện đo, lấy chỉ số theo PERFORMANCE_BUDGET, test 10/16 người, so ngưỡng và ghi lại mọi lần thấp hơn mục tiêu.
+
 - [ ] Desktop first.
 - [ ] 1080p và 1440p.
 - [ ] Tối thiểu 60 FPS trên cấu hình mục tiêu được xác định.
@@ -357,10 +411,3 @@ Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riên
 - [ ] Latency.
 - [ ] Snapshot size.
 - [ ] Initial loading time.
-## 7. Kết quả kiểm thử
-## 8. Bugs và cách xử lý
-## 9. Review vòng 1
-## 10. Review vòng 2
-## 11. Performance benchmark
-## 12. Database và migration status
-## 13. Test resource cleanup

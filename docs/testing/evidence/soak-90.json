@@ -1,0 +1,132 @@
+{
+  "session": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-Hnr4gh",
+  "seconds": 90,
+  "samples": [
+    {
+      "elapsed": 5007,
+      "count": 100,
+      "heap": 28996256,
+      "rss": 108224512,
+      "rooms": 1
+    },
+    {
+      "elapsed": 10014,
+      "count": 200,
+      "heap": 28871936,
+      "rss": 108974080,
+      "rooms": 1
+    },
+    {
+      "elapsed": 15027,
+      "count": 300,
+      "heap": 29873936,
+      "rss": 109404160,
+      "rooms": 1
+    },
+    {
+      "elapsed": 20030,
+      "count": 400,
+      "heap": 31858440,
+      "rss": 110694400,
+      "rooms": 1
+    },
+    {
+      "elapsed": 25031,
+      "count": 500,
+      "heap": 33006192,
+      "rss": 111067136,
+      "rooms": 1
+    },
+    {
+      "elapsed": 30031,
+      "count": 600,
+      "heap": 33355632,
+      "rss": 111054848,
+      "rooms": 1
+    },
+    {
+      "elapsed": 35040,
+      "count": 700,
+      "heap": 34065752,
+      "rss": 110985216,
+      "rooms": 1
+    },
+    {
+      "elapsed": 40048,
+      "count": 800,
+      "heap": 31134992,
+      "rss": 111321088,
+      "rooms": 1
+    },
+    {
+      "elapsed": 45050,
+      "count": 900,
+      "heap": 31986640,
+      "rss": 111841280,
+      "rooms": 1
+    },
+    {
+      "elapsed": 50053,
+      "count": 1000,
+      "heap": 31764008,
+      "rss": 111906816,
+      "rooms": 1
+    },
+    {
+      "elapsed": 55053,
+      "count": 1101,
+      "heap": 35996072,
+      "rss": 112353280,
+      "rooms": 1
+    },
+    {
+      "elapsed": 60064,
+      "count": 1201,
+      "heap": 37262496,
+      "rss": 112488448,
+      "rooms": 1
+    },
+    {
+      "elapsed": 65075,
+      "count": 1301,
+      "heap": 33199360,
+      "rss": 112910336,
+      "rooms": 1
+    },
+    {
+      "elapsed": 70088,
+      "count": 1401,
+      "heap": 32481984,
+      "rss": 113168384,
+      "rooms": 1
+    },
+    {
+      "elapsed": 75098,
+      "count": 1501,
+      "heap": 33646888,
+      "rss": 113315840,
+      "rooms": 1
+    },
+    {
+      "elapsed": 80104,
+      "count": 1601,
+      "heap": 33177336,
+      "rss": 113651712,
+      "rooms": 1
+    },
+    {
+      "elapsed": 85112,
+      "count": 1702,
+      "heap": 34282984,
+      "rss": 113856512,
+      "rooms": 1
+    },
+    {
+      "elapsed": 90117,
+      "count": 1802,
+      "heap": 32449520,
+      "rss": 114003968,
+      "rooms": 1
+    }
+  ]
+}
