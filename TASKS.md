@@ -1,0 +1,366 @@
+﻿# Backlog theo tính năng
+Trạng thái mặc định NOT_STARTED cho mục chưa có bằng chứng riêng. Mỗi dòng là một tiêu chí kiểm thử trong bối cảnh đề mục, áp dụng thêm điều kiện mục 20. Trạng thái triển khai từng nhóm trong PROJECT_STATE.md và báo cáo.
+## 7. DATABASE VÀ BẢO TOÀN DỮ LIỆU
+### 7.1. Database hiện tại
+- [ ] Source code.
+- [ ] Git.
+- [ ] AGENTS.md.
+- [ ] README.
+- [ ] Documentation.
+- [ ] Log.
+- [ ] Screenshot.
+- [ ] Test report.
+- [ ] Client bundle.
+- [ ] Command history.
+- [ ] Handoff file.
+### 7.2. Thiết kế lưu trữ
+- [ ] Player profiles.
+- [ ] Account identities.
+- [ ] Player settings.
+- [ ] Player statistics.
+- [ ] Match history.
+- [ ] Match results.
+- [ ] Team results.
+- [ ] Kill statistics.
+- [ ] Death statistics.
+- [ ] Assist statistics.
+- [ ] Headshot statistics.
+- [ ] Weapon statistics.
+- [ ] Ranking.
+- [ ] Ban records.
+- [ ] Administrative audit logs.
+- [ ] Schema version.
+### 7.3. Database migration
+- [ ] SQL Server Express sang SQL Server khác.
+- [ ] Máy local sang server nội bộ.
+- [ ] Server nội bộ sang VPS.
+- [ ] SQL Server sang môi trường cloud tương thích.
+- [ ] Sang hệ quản trị khác nếu phát sinh nhu cầu sau này.
+### 7.4. Backup, restore và di chuyển
+- [ ] db:check
+- [ ] db:status
+- [ ] db:migrate
+- [ ] db:backup
+- [ ] db:restore
+- [ ] db:verify
+- [ ] db:export
+- [ ] db:import
+- [ ] db:compare
+- [ ] db:migration-test
+- [ ] docs/database/SETUP.md
+- [ ] docs/database/SCHEMA.md
+- [ ] docs/database/MIGRATION.md
+- [ ] docs/database/BACKUP_RESTORE.md
+- [ ] docs/database/DISASTER_RECOVERY.md
+## 8. GAMEPLAY REQUIREMENTS
+### 8.1. FPS Character Controller
+- [ ] WASD movement.
+- [ ] Mouse look.
+- [ ] Pointer Lock.
+- [ ] Jump.
+- [ ] Crouch.
+- [ ] Walk.
+- [ ] Ground friction.
+- [ ] Acceleration.
+- [ ] Air movement.
+- [ ] Gravity.
+- [ ] Collision detection.
+- [ ] Sliding along walls.
+- [ ] Stair stepping.
+- [ ] Slope handling.
+- [ ] Ceiling collision.
+- [ ] Fall damage.
+- [ ] Movement speed theo trạng thái.
+- [ ] Movement speed theo vũ khí khi phù hợp.
+### 8.2. Combat System
+- [ ] First-person weapon viewmodel.
+- [ ] Third-person weapon representation.
+- [ ] Hitscan.
+- [ ] Projectile khi cần.
+- [ ] Recoil.
+- [ ] Spread.
+- [ ] Recoil recovery.
+- [ ] Fire rate.
+- [ ] Semi automatic.
+- [ ] Automatic.
+- [ ] Reload.
+- [ ] Magazine.
+- [ ] Reserve ammunition.
+- [ ] Weapon switching.
+- [ ] Weapon pickup.
+- [ ] Weapon drop.
+- [ ] Weapon inspect nếu phù hợp.
+- [ ] Scope.
+- [ ] Headshot.
+- [ ] Body damage.
+- [ ] Limb damage.
+- [ ] Armor.
+- [ ] Damage falloff.
+- [ ] Surface-based bullet penetration theo thiết kế.
+- [ ] Friendly fire configuration.
+- [ ] Death.
+- [ ] Respawn.
+- [ ] Kill feed.
+- [ ] Hit feedback.
+- [ ] Damage direction indicator.
+- [ ] 1 melee weapon.
+- [ ] 3 pistols.
+- [ ] 3 SMGs.
+- [ ] 4 rifles.
+- [ ] 2 sniper rifles.
+- [ ] 2 shotguns.
+- [ ] 3 grenade types.
+### 8.3. Animation
+- [ ] Idle.
+- [ ] Equip.
+- [ ] Fire.
+- [ ] Reload.
+- [ ] Walk.
+- [ ] Run.
+- [ ] Jump.
+- [ ] Crouch.
+- [ ] Death.
+- [ ] Weapon sway.
+- [ ] Weapon bob.
+- [ ] Recoil animation.
+- [ ] Camera feedback.
+### 8.4. Grenade System
+- [ ] Explosive grenade.
+- [ ] Smoke grenade.
+- [ ] Flash grenade.
+### 8.5. Game Modes
+- [ ] Free For All Deathmatch.
+- [ ] Team Deathmatch.
+- [ ] Tactical Demolition.
+- [ ] 1v1 Arena.
+- [ ] Practice With Bots.
+- [ ] Hai đội đối đầu.
+- [ ] Phân chia vai trò tấn công và phòng thủ.
+- [ ] Round system.
+- [ ] Freeze time.
+- [ ] Buy time.
+- [ ] Buy zone.
+- [ ] Money system.
+- [ ] Objective sites.
+- [ ] Plant objective.
+- [ ] Defuse objective.
+- [ ] Objective timer.
+- [ ] Round win conditions.
+- [ ] Team elimination.
+- [ ] Side switching.
+- [ ] Match result.
+- [ ] Spectator.
+- [ ] Configurable match rules.
+### 8.6. Bot AI
+- [ ] Navigation mesh.
+- [ ] Pathfinding.
+- [ ] Target detection.
+- [ ] Field of view.
+- [ ] Line of sight.
+- [ ] Reaction time.
+- [ ] Difficulty.
+- [ ] Patrol.
+- [ ] Chase.
+- [ ] Cover.
+- [ ] Attack.
+- [ ] Reload.
+- [ ] Weapon selection.
+- [ ] Team awareness.
+- [ ] Objective awareness.
+### 8.7. Maps
+- [ ] Industrial Warehouse.
+- [ ] Urban District.
+- [ ] Cargo Terminal.
+- [ ] Spawn points.
+- [ ] Collision geometry.
+- [ ] Cover.
+- [ ] Multiple routes.
+- [ ] Tactical choke points.
+- [ ] Navigation mesh.
+- [ ] Lighting.
+- [ ] Materials.
+- [ ] Textures.
+- [ ] Environmental details.
+- [ ] Ambient audio.
+- [ ] Minimap.
+- [ ] Map boundaries.
+## 9. MULTIPLAYER ARCHITECTURE
+- [ ] Player position.
+- [ ] Player velocity.
+- [ ] Health.
+- [ ] Armor.
+- [ ] Ammunition.
+- [ ] Inventory.
+- [ ] Weapon state.
+- [ ] Damage.
+- [ ] Match state.
+- [ ] Objective state.
+- [ ] Player money.
+- [ ] Score.
+- [ ] Round timer.
+- [ ] Win conditions.
+- [ ] Fixed server tick.
+- [ ] Input sequence number.
+- [ ] Snapshot synchronization.
+- [ ] Client-side prediction.
+- [ ] Server reconciliation.
+- [ ] Entity interpolation.
+- [ ] Lag compensation có giới hạn.
+- [ ] Time synchronization.
+- [ ] Reconnection.
+- [ ] Disconnect handling.
+- [ ] Room isolation.
+- [ ] Protocol versioning.
+- [ ] Rate limiting.
+- [ ] Message validation.
+- [ ] State recovery.
+- [ ] Mất kết nối.
+- [ ] Tab bị ẩn.
+- [ ] Refresh trình duyệt.
+- [ ] Người chơi thoát giữa trận.
+- [ ] Chủ phòng thoát.
+- [ ] Người chơi vào giữa trận.
+- [ ] Kết nối lại.
+- [ ] Phòng đầy.
+- [ ] Phòng trống lâu.
+- [ ] Duplicate session.
+- [ ] Server restart.
+- [ ] Database unavailable.
+## 10. LOBBY VÀ ROOM MANAGEMENT
+- [ ] Nickname.
+- [ ] Guest mode.
+- [ ] Persistent player profile.
+- [ ] Create room.
+- [ ] Join room.
+- [ ] Join by code.
+- [ ] Private room.
+- [ ] Room password.
+- [ ] Room browser.
+- [ ] Team selection.
+- [ ] Team balancing.
+- [ ] Ready state.
+- [ ] Host management.
+- [ ] Host migration.
+- [ ] Kick.
+- [ ] Map selection.
+- [ ] Game mode selection.
+- [ ] Bot configuration.
+- [ ] Match configuration.
+- [ ] Start match.
+- [ ] Restart match.
+- [ ] Return to lobby.
+- [ ] Chat.
+- [ ] Team chat.
+- [ ] Scoreboard.
+- [ ] Match history.
+## 11. UI/UX VÀ ĐỒ HỌA
+- [ ] Loading screen.
+- [ ] Main menu.
+- [ ] Profile.
+- [ ] Room browser.
+- [ ] Create room.
+- [ ] Room lobby.
+- [ ] Team selection.
+- [ ] Map loading.
+- [ ] In-game HUD.
+- [ ] Buy menu.
+- [ ] Pause menu.
+- [ ] Settings.
+- [ ] Scoreboard.
+- [ ] Spectator.
+- [ ] Match results.
+- [ ] Match history.
+- [ ] Connection error.
+- [ ] Reconnection state.
+- [ ] Crosshair.
+- [ ] Health.
+- [ ] Armor.
+- [ ] Ammo.
+- [ ] Weapon information.
+- [ ] Money.
+- [ ] Radar.
+- [ ] Team score.
+- [ ] Round timer.
+- [ ] Kill feed.
+- [ ] Damage indicator.
+- [ ] Ping.
+- [ ] FPS.
+- [ ] Objective information.
+- [ ] Mouse sensitivity.
+- [ ] FOV.
+- [ ] Crosshair customization.
+- [ ] Key bindings.
+- [ ] Master volume.
+- [ ] Effects volume.
+- [ ] Music volume.
+- [ ] Graphics quality.
+- [ ] Resolution scale.
+- [ ] Fullscreen.
+- [ ] FPS limit.
+- [ ] Show FPS.
+- [ ] Show ping.
+## 12. AUDIO VÀ VISUAL EFFECTS
+- [ ] Spatial audio.
+- [ ] Footstep sounds.
+- [ ] Surface-based footsteps.
+- [ ] Gunfire sounds.
+- [ ] Reload sounds.
+- [ ] Weapon switching sounds.
+- [ ] Impact sounds.
+- [ ] Explosion sounds.
+- [ ] Ambient sounds.
+- [ ] Round notifications.
+- [ ] Muzzle flash.
+- [ ] Bullet impact.
+- [ ] Decals.
+- [ ] Particle effects.
+- [ ] Smoke effects.
+- [ ] Dynamic feedback.
+## 13. PERFORMANCE TARGETS
+- [ ] Desktop first.
+- [ ] 1080p và 1440p.
+- [ ] Tối thiểu 60 FPS trên cấu hình mục tiêu được xác định.
+- [ ] Hướng tới 120–144 FPS trên máy đủ khả năng.
+- [ ] Server simulation 30–64 tick/s tùy benchmark.
+- [ ] 10 người chơi/phòng.
+- [ ] Hướng tới 16 người/phòng.
+- [ ] Initial download mục tiêu dưới 30 MB.
+- [ ] Lazy loading cho map và asset.
+- [ ] Không memory leak kéo dài.
+- [ ] Không tăng listener sau mỗi lần vào phòng.
+- [ ] Không tạo connection mới không cần thiết.
+- [ ] Không để dependency nặng chạy trong render loop.
+- [ ] Object pooling.
+- [ ] Instancing.
+- [ ] Frustum culling.
+- [ ] Occlusion optimization.
+- [ ] LOD.
+- [ ] Texture compression.
+- [ ] Mesh compression.
+- [ ] Baked lighting.
+- [ ] Asset caching.
+- [ ] Lazy loading.
+- [ ] Spatial partitioning.
+- [ ] Efficient network snapshots.
+- [ ] Disposal of GPU resources.
+- [ ] Average FPS.
+- [ ] 1% low FPS.
+- [ ] Frame time p95/p99.
+- [ ] CPU time.
+- [ ] GPU frame time nếu hỗ trợ.
+- [ ] Draw calls.
+- [ ] Triangle count.
+- [ ] Memory usage.
+- [ ] Network bandwidth.
+- [ ] Server tick duration.
+- [ ] Event loop delay.
+- [ ] Latency.
+- [ ] Snapshot size.
+- [ ] Initial loading time.
+## 7. Kết quả kiểm thử
+## 8. Bugs và cách xử lý
+## 9. Review vòng 1
+## 10. Review vòng 2
+## 11. Performance benchmark
+## 12. Database và migration status
+## 13. Test resource cleanup

@@ -1,0 +1,6 @@
+# Quyết định 001 • Foundation
+- Node 24 chạy TypeScript có thể xóa kiểu trực tiếp. Vite chỉ phục vụ client. pnpm workspace chia sẻ kiểu và mô phỏng. React chỉ cập nhật trạng thái giao diện. WebGL2 và âm thanh chạy độc lập.
+- Đã khảo sát Colyseus core 0.18.30 và SDK 0.18.10 MIT. Core yêu cầu hệ peer schema/transport và SDK có phần đặt chỗ qua HTTP. Chọn ws 8.23.4 + WebSocket trình duyệt cho một tiến trình, cùng một socket từ danh sách phòng qua trận, không thêm SDK/HTTP matchmaking. Phải tự test host migration, recovery, validation và cách ly. Đánh giá lại Colyseus khi nhiều tiến trình.
+- Rapier WASM dùng chung controller và level. Không cần thêm Babylon, Recast hoặc Yuka khi mesh ô vuông có thể sinh từ cùng vật cản. Tài nguyên gốc tạo bằng hình học và Web Audio, không tải từ game khác.
+- SQL Server native Windows qua System.Data.SqlClient và PowerShell, hỗ trợ named instance với Shared Memory khi Browser dừng. DAL xử lý bất đồng bộ ngoài tick, hàng đợi đĩa. Không dùng Docker trên máy này. Xác thực SQL cho ứng dụng. Windows integrated chỉ dành cho test cô lập được bật tường minh.
+- 0.1.0-alpha.1 là checkpoint phát triển. Chưa phát hành. Ưu tiên kiểm chứng nền tảng và làm trước phần gameplay độc lập.
