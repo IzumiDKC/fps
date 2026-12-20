@@ -1,0 +1,6 @@
+{
+  "name": "@webfps/server",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0-alpha.1"
+}
