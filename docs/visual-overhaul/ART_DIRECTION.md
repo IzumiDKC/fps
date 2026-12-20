@@ -1,0 +1,2 @@
+# Hướng hình ảnh
+Một tuyến hậu cần qua ba khu vực. Cảng có thép sơn phai và bê tông bụi muối dưới nắng. Xưởng dùng nhịp vì kèo, ánh sáng mái và sơn an toàn. Khu phố có mặt đứng gạch, ban công và ánh chiều. Tách nhân vật và các dấu hiệu chiến đấu khỏi nền bằng tương phản độ sáng, màu đội và khoảng trống. Giữ kích thước theo mét. Vũ khí dùng thép gia công, nhôm phủ sơn, điểm ngắm sáng, vải dệt và cao su. HUD ưu tiên tâm ngắm và ngoại vi thoáng. Không dùng tên, model hoặc âm thanh trích xuất từ game thương mại.

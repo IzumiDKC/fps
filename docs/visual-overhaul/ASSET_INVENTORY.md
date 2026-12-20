@@ -1,0 +1,2 @@
+# Kiểm kê
+Giữ tranh menu harbor.png, Barlow Condensed, Lucide và âm thanh tổng hợp của dự án. Thay hình khối tạo trong art.ts và engine.ts. Nguồn CC0 và băm ở assets/visual-sources.json. Dùng GLB của Mint cho trang bị nhân vật, xe tải và xe nâng. Nguồn Poly Haven cung cấp tám bộ bề mặt và ba môi trường HDR. Loại các mẫu cần tài khoản, điều khoản không rõ hoặc không khớp phong cách. Không có Blender trong PATH. Dùng công cụ dựng mesh nguyên bản của dự án cho súng và găng tay để khớp từng tư thế, tỷ lệ và các chi tiết động.
