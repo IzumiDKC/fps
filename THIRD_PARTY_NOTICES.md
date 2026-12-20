@@ -1,5 +1,7 @@
 # Thông báo phần mềm bên thứ ba
 
+Mẫu nhân vật và phương tiện của Mint, bản đồ bề mặt và HDRI từ Poly Haven sử dụng [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Xem [tên, tác giả, nguồn và điều kiện phân phối của từng tệp](docs/visual-overhaul/ASSET_MANIFEST.md). Các tên thương hiệu trên thùng hàng do dự án tạo.
+
 Các gói hiện diện trên Windows x64. Xem docs/DEPENDENCIES.md và pnpm-lock.yaml cho phạm vi và các nền tảng khác. Nội dung giấy phép runtime nằm trong apps/client/public/notices.txt.
 
 | Gói | Phiên bản | Giấy phép | Phạm vi |

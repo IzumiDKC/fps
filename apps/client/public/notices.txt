@@ -477,3 +477,20 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+WebFPS CC0 assets (CC0 1.0)
+https://creativecommons.org/publicdomain/zero/1.0/
+special-forces-soldier / Mint / https://mint.gg/free-3d-models/special-forces-soldier
+military-cargo-truck / Mint / https://mint.gg/free-3d-models/military-cargo-truck
+forklift / Mint / https://mint.gg/free-3d-models/forklift
+concrete_floor_damaged_01 / Rob Tuytel / https://polyhaven.com/a/concrete_floor_damaged_01
+worn_planks / Dimitrios Savva / https://polyhaven.com/a/worn_planks
+concrete_wall_004 / Dario Barresi, Charlotte Baglioni / https://polyhaven.com/a/concrete_wall_004
+rusty_painted_metal / Amal Kumar / https://polyhaven.com/a/rusty_painted_metal
+metal_plate_02 / Rob Tuytel / https://polyhaven.com/a/metal_plate_02
+denim_fabric_03 / colormass, Rico Cilliers / https://polyhaven.com/a/denim_fabric_03
+brick_wall_003 / Rob Tuytel, Dimitrios Savva / https://polyhaven.com/a/brick_wall_003
+asphalt_02 / Rob Tuytel / https://polyhaven.com/a/asphalt_02
+kloofendal_48d_partly_cloudy_puresky / Greg Zaal, Jarod Guest / https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
+industrial_sunset_02_puresky / Jarod Guest, Sergej Majboroda / https://polyhaven.com/a/industrial_sunset_02_puresky
+empty_warehouse_01 / Sergej Majboroda / https://polyhaven.com/a/empty_warehouse_01

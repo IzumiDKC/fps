@@ -3,7 +3,11 @@ import { level } from '../../packages/game-config/maps.ts'
 import { DT, guns } from '../../packages/game-config/index.ts'
 import { Physics, initialized } from '../../packages/simulation/physics.ts'
 import { neutral, eye, distance, type State, type Input, type Body } from '../../packages/shared/types.ts'
-import { part, dispose, soldier, weapon, environment } from './art.ts'
+import { loadRenderer, geometryBytes } from './art.ts'
+import { environment } from './visual/world.ts'
+import { operator, viewRig } from './visual/pose.ts'
+import { Armory } from './visual/armory.ts'
+import { effects } from './visual/effects.ts'
 import { prefs, session, action } from './session.ts'
 import { Sound } from './audio.ts'
 
@@ -15,26 +19,17 @@ export async function play(
 ) {
   await initialized
   if (signal.aborted) return
-  const renderer = new T.WebGLRenderer({
-    canvas,
-    antialias: prefs.quality,
-    powerPreference: 'high-performance',
-  })
+  const graphics = await loadRenderer(canvas, initial.map, signal)
+  if (!graphics) return
+  const { lib, renderer } = graphics
   const world = new T.Scene(),
-    cam = new T.PerspectiveCamera(prefs.fov, 1, 0.045, 125)
+    cam = new T.PerspectiveCamera(prefs.fov, 1, 0.045, prefs.range)
   const hands = new T.Scene(),
     view = new T.PerspectiveCamera(64, 1, 0.015, 4)
-  const rig = new T.Group(),
-    held = new T.Group()
-  hands.add(new T.HemisphereLight(0xfff9ee, 0x8697aa, 1.8), rig)
-  const sun = new T.DirectionalLight(0xfff1cf, 2.5)
-  sun.position.set(-3, 5, 0)
-  hands.add(sun)
-  rig.add(held)
   const sound = new Sound()
   const phys = new Physics(level(initial.map))
-  const people = new Map<string, ReturnType<typeof soldier>>()
-  const effects: T.Mesh[] = []
+  const people = new Map<string, ReturnType<typeof operator>>()
+
   let frame = 0
   signal.addEventListener(
     'abort',
@@ -42,28 +37,20 @@ export async function play(
       cancelAnimationFrame(frame)
       sound.dispose()
       phys.dispose()
-      dispose(world)
-      dispose(hands)
+      lib.dispose(world, hands)
       renderer.dispose()
       renderer.forceContextLoss()
       if (document.pointerLockElement === canvas) document.exitPointerLock()
     },
     { once: true },
   )
-  renderer.autoClear = false
-  renderer.shadowMap.enabled = prefs.quality
-  renderer.shadowMap.type = T.BasicShadowMap
-  renderer.shadowMap.autoUpdate = false
   let shadowAt = -100
-  environment(world, initial.map, initial.mode === 3, prefs.quality)
-  for (const side of [-1, 1]) {
-    const x = side * 0.12,
-      z = side === 1 ? 0.08 : -0.24
-    part(rig, '#354347', x, -0.213, z + 0.115, 0.116, 0.13, 0.37, 2).rotation.x = 1.07
-    part(rig, '#182125', side * 0.067, -0.108, z, 0.134, 0.146, 0.189, 1)
-  }
-  const flash = part(rig, '#ffb439', 0, 0.018, -0.625, 0.18, 0.16, 0.24, 1)
-  flash.material.emissive.set('#ff8418')
+  environment(world, hands, lib, initial.map, initial.mode === 3)
+  const armory = new Armory(lib),
+    rig = viewRig(hands, armory),
+    fx = effects(world, hands, armory, initial.map)
+  renderer.compile(world, cam)
+  renderer.compile(hands, view)
   const keys = new Set<string>()
   let yaw = 0,
     pitch = 0,
@@ -176,8 +163,7 @@ export async function play(
     lastDraw = 0,
     count = 0,
     start = last,
-    gun = -1,
-    swap = 0
+    gun = -1
   function run(now: number) {
     if (signal.aborted) return
     frame = requestAnimationFrame(run)
@@ -264,11 +250,12 @@ export async function play(
       0,
       'YXZ',
     )
-    cam.fov = aim ? (guns[current].kind === 4 ? 23 : prefs.fov * 0.76) : prefs.fov
+    const viewingAim = me.hp ? aim : watching.aim
+    cam.fov = viewingAim ? (guns[current].kind === 4 ? 23 : prefs.fov * 0.76) : prefs.fov
     cam.updateProjectionMatrix()
     for (const [id, m] of people)
       if (!s.players.some((p) => p.id === id)) {
-        dispose(m.root)
+        m.dispose()
         people.delete(id)
       }
     for (const p of s.players) {
@@ -279,81 +266,22 @@ export async function play(
       }
       let m = people.get(p.id)
       if (!m) {
-        m = soldier(p.team)
+        m = operator(lib, armory, p.team)
         people.set(p.id, m)
         world.add(m.root)
         m.root.position.set(p.x, p.y, p.z)
       }
       m.root.visible = !!p.hp || p.dead > 1.5
       m.root.position.lerp(new T.Vector3(p.x, p.y, p.z), distance(p, m.root.position) > 3 ? 1 : a)
-      m.root.rotation.set(0, p.yaw, p.hp ? 0 : Math.min(1.54, (2.5 - p.dead) * 4), 'YXZ')
-      m.root.scale.y = p.crouch ? 0.68 : 1
-      m.legs.forEach((leg, k) => {
-        leg.rotation.x =
-          (k ? 1 : -1) * (p.ground ? Math.sin(now * 0.014) * Math.hypot(p.vx, p.vz) * 0.093 : 0.51)
-      })
-      const g = p.bag[p.hand]?.gun ?? 0
-      if (m.gun !== g) {
-        for (const o of [...m.hand.children]) dispose(o)
-        m.hand.add(weapon(g))
-        m.gun = g
-      }
-      m.hand.rotation.x = p.pitch + (p.load ? -0.63 : 0) + p.kick * 0.15
-    }
-    const items = [...s.objects, ...s.drops.map((d) => ({ ...d, kind: -3, life: 1 }))]
-    if (s.planted) items.push({ ...s.planted, y: 0.18, kind: -4, life: 1 })
-    for (let j = 0; j < Math.max(effects.length, items.length); j++) {
-      const o = items[j]
-      const mesh = effects[j] ?? part(world, 'white', 0, 0, 0, 1, 1, 1, 1)
-      effects[j] = mesh
-      mesh.visible = !!o
-      if (!o) continue
-      const size =
-        o.kind === 16
-          ? 7
-          : o.kind === 15
-            ? o.life * 7
-            : o.kind === -1
-              ? 0.084
-              : o.kind === -3 || o.kind === -4
-                ? 0.44
-                : 0.18
-      mesh.scale.setScalar(size)
-      mesh.position.set(o.x, o.y, o.z)
-      const mat = mesh.material as T.MeshStandardMaterial
-      mat.side = T.DoubleSide
-      mat.color.set(
-        o.kind === 16
-          ? '#8b908c'
-          : o.kind === -1
-            ? '#282b2c'
-            : o.kind === -2
-              ? '#465535'
-              : o.kind === -3
-                ? '#ffe82d'
-                : '#ff4c17',
-      )
+      m.root.rotation.y = p.yaw
+      m.update(p, Math.min(0.08, elapsed / 1000))
     }
     if (current !== gun) {
-      for (const mesh of [...held.children]) dispose(mesh)
-      held.add(weapon(current))
       gun = current
-      swap = 1
       sound.play(me, me, 2980, 0.16, 0.43)
     }
-    swap = Math.max(0, swap - elapsed * 0.005)
-    const bob = Math.sin(now * 0.012) * Math.hypot(at.vx, at.vz) * 0.0025
-    rig.position.set(
-      (aim ? 0.013 : 0.207) + bob,
-      -0.203 - Math.abs(bob) - swap * 0.21 - Math.sin(watching.load * 3) * 0.068,
-      -0.44 + watching.kick * 0.047,
-    )
-    rig.rotation.set(
-      0.04 + watching.kick * 0.22 - swap * 0.5,
-      0.087 + at.vx * 0.003,
-      watching.load ? -0.69 : 0,
-    )
-    flash.visible = s.tick - watching.shot < 3 && gun > 0 && gun < 15
+    rig.update(current, watching, at, viewingAim, now, elapsed, s.tick, cam.rotation.y, cam.rotation.x)
+    fx(s, watching, rig.muzzle, rig.eject, people, Math.min(0.05, elapsed / 1000))
     renderer.clear()
     if (now - shadowAt >= 65) {
       renderer.shadowMap.needsUpdate = true
@@ -362,10 +290,14 @@ export async function play(
     renderer.render(world, cam)
     const { calls, triangles } = renderer.info.render
     renderer.clearDepth()
-    const hasHands = !aim || guns[current].kind !== 4
+    const hasHands = !viewingAim || guns[current].kind !== 4
     if (hasHands) renderer.render(hands, view)
     count++
     if (now - start > 500) {
+      if (canvas.hasAttribute('data-measure'))
+        canvas.dataset.bufferBytes = String(geometryBytes([world, hands]))
+      canvas.dataset.textures = String(renderer.info.memory.textures)
+      canvas.dataset.geometries = String(renderer.info.memory.geometries)
       canvas.dataset.fps = String(Math.round((count * 1000) / (now - start)))
       canvas.dataset.draw = String(calls + (hasHands ? renderer.info.render.calls : 0))
       canvas.dataset.triangles = String(triangles + (hasHands ? renderer.info.render.triangles : 0))

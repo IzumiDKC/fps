@@ -1,26 +1,38 @@
 import { PROTOCOL } from '../../packages/game-config/index.ts'
 import type { Message, RoomInfo, State, Summary } from '../../packages/shared/types.ts'
 import type { Packet } from '../../packages/protocol/index.ts'
+export const profiles = {
+  Low: { detail: 0, shadows: 0, quality: false, ao: false, particles: 0, aniso: 2, range: 65, scale: 85 },
+  Medium: { detail: 1, shadows: 1, quality: false, ao: true, particles: 1, aniso: 4, range: 78, scale: 100 },
+  High: { detail: 2, shadows: 2, quality: true, ao: true, particles: 2, aniso: 8, range: 95, scale: 100 },
+  Ultra: { detail: 2, shadows: 3, quality: true, ao: true, particles: 2, aniso: 16, range: 125, scale: 100 },
+}
 export const defaults = {
   name: 'Đặc nhiệm ' + Math.floor(100 + Math.random() * 899),
   volume: 55,
   effects: 70,
   music: 15,
-  scale: 100,
+
   sensitivity: 1,
   fov: 76,
   cross: '#b5ff52',
   fps: 120,
-  quality: true,
-  showFPS: true,
-  showPing: true,
+
+  showFPS: false,
+  showPing: false,
+  preset: 'High',
+  ...profiles.High,
+  rotate: true,
+  zoom: 100,
+  opacity: 90,
   reload: 'KeyR',
   jump: 'Space',
   shop: 'KeyB',
   use: 'KeyE',
 }
 export type Settings = typeof defaults
-export const prefs: Settings = { ...defaults, ...JSON.parse(localStorage.getItem('settings') || '{}') }
+const saved = JSON.parse(localStorage.getItem('settings') || '{}')
+export const prefs: Settings = { ...defaults, ...profiles[saved.preset as keyof typeof profiles], ...saved }
 export function save() {
   localStorage.setItem('settings', JSON.stringify(prefs))
 }

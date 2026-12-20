@@ -13,6 +13,9 @@ const types: Record<string, string> = {
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
+  '.jpg': 'image/jpeg',
+  '.hdr': 'application/octet-stream',
+  '.glb': 'model/gltf-binary',
   '.png': 'image/png',
   '.wasm': 'application/wasm',
 }

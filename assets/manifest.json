@@ -1,8 +1,14 @@
 {
   "version": "0.1.0-alpha.1",
+  "visualSources": "assets/visual-sources.json",
   "menu": "apps/client/harbor.png",
   "procedural": [
-    "apps/client/art.ts",
+    "apps/client/visual/armory.ts",
+    "apps/client/visual/kit.ts",
+    "apps/client/visual/world.ts",
+    "apps/client/visual/pose.ts",
+    "apps/client/visual/effects.ts",
+    "apps/client/visual/smoke.ts",
     "apps/client/audio.ts",
     "packages/game-config/maps.ts"
   ],
