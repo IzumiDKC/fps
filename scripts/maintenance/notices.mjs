@@ -26,5 +26,5 @@ for(const {name,version,license,dir} of installed.values()){
  }
 }
 mkdirSync('apps/client/public',{recursive:true})
-writeFileSync('apps/client/public/notices.txt',licenses)
+writeFileSync('apps/client/public/notices.txt',licenses.trimEnd()+'\n')
 writeFileSync('THIRD_PARTY_NOTICES.md',table)

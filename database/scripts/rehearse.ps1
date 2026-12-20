@@ -33,7 +33,7 @@ try{
   node "$root\tests\sql-retry.ts"
   if($LASTEXITCODE -ne 0){throw 'Outbox replay failed'}
  }finally{$env:WEBFPS_SQL_DATABASE=$previousDb}
- Invoke-FpsSql $source "IF (SELECT COUNT(*) FROM dbo.Matches)<>2 OR NOT EXISTS(SELECT 1 FROM dbo.Players WHERE nickname=@n) THROW 51000,'UTF8 ingestion failed',1;" @{n=('Vi'+[char]0x1ec7+'t')}
+ Invoke-FpsSql $source "IF (SELECT COUNT(*) FROM dbo.Matches)<>2 OR NOT EXISTS(SELECT 1 FROM dbo.Players WHERE nickname=@n AND kills=1 AND headshots=1) THROW 51000,'UTF8 ingestion failed',1;" @{n=('Vi'+[char]0x1ec7+'t')}
  Backup-FpsData $source $bak
  Restore-FpsData $copy $bak
  $owned[$copy]=Get-FpsDatabase $copy

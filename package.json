@@ -23,6 +23,7 @@
     "test:regression": "vitest run tests/regression",
     "test:performance": "node tests/performance.ts",
     "test:e2e": "node tests/e2e.ts",
+    "test:balance": "node tests/balance.ts",
     "test:soak": "node tests/soak.ts",
     "db:check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File database/scripts/db.ps1 check",
     "db:status": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File database/scripts/db.ps1 status",
@@ -37,7 +38,7 @@
     "db:init": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File database/scripts/db.ps1 init",
     "db:secret": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File database/scripts/db.ps1 secret",
     "test:database": "pnpm db:migration-test",
-    "test:all": "pnpm test && pnpm test:database && pnpm test:e2e && pnpm test:performance",
+    "test:all": "pnpm test && pnpm test:database && pnpm test:e2e && pnpm test:performance && pnpm test:balance",
     "verify": "pnpm lint && pnpm build && pnpm test:all",
     "cleanup:test": "node tests/cleanup.ts"
   },

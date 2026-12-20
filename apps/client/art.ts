@@ -57,10 +57,7 @@ function batch(group: T.Group) {
     dispose(m)
   }
   if (entries.length) {
-    const mesh = new T.Mesh(
-      mergeGeometries(entries),
-      new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.77 }),
-    )
+    const mesh = new T.Mesh(mergeGeometries(entries), new T.MeshLambertMaterial({ vertexColors: true }))
     mesh.castShadow = mesh.receiveShadow = true
     group.add(mesh)
     for (const geo of entries) geo.dispose()

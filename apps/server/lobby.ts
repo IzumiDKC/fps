@@ -145,6 +145,8 @@ export class Lobby {
       c.room = prev.room
       if (c.p) {
         c.p.online = true
+        if (c.room && !c.room.game.s.players.some((t) => t.id === c.room?.game.s.host && t.online))
+          c.room.game.s.host = c.id
         c.p.ack = 0
         c.room?.game.inputs.delete(c.id)
       }
@@ -223,6 +225,7 @@ export class Lobby {
         p.team = 1 - p.team
       if (m.value === 'drop' || m.value === 'pickup') trade(s, p, m.value)
       if (!host) return
+      if (game.finished) return error(c, 'Đang lưu kết quả, vui lòng thử lại')
       if (m.value === 'lobby' && s.phase === 'end') game.lobby()
       if ((m.value === 'start' && s.phase === 'lobby') || (m.value === 'restart' && s.phase === 'end')) {
         if (s.players.some((t) => !t.bot && t !== p && (!t.online || (s.phase === 'lobby' && !t.ready))))

@@ -113,8 +113,10 @@ export class Match {
     const n = this.s.players.filter((t) => t.team === p.team).indexOf(p)
     const tactical = this.s.mode === 3
     const index = tactical ? n : this.s.mode <= 1 ? n * 3 + p.deaths * 5 : n + p.deaths * 3
-    Object.assign(p, spawn(p.team, index % 8), {
-      yaw: p.team ? Math.PI : 0,
+    // Keep defenders on the nearer side after the halftime role swap.
+    const side = tactical ? Number(p.team !== this.s.attack) : p.team
+    Object.assign(p, spawn(side, index % 8), {
+      yaw: side ? Math.PI : 0,
       pitch: 0,
       vx: 0,
       vy: 0,

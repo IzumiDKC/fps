@@ -52,7 +52,9 @@ export async function play(
   )
   renderer.autoClear = false
   renderer.shadowMap.enabled = prefs.quality
-  renderer.shadowMap.type = T.PCFShadowMap
+  renderer.shadowMap.type = T.BasicShadowMap
+  renderer.shadowMap.autoUpdate = false
+  let shadowAt = -100
   environment(world, initial.map, initial.mode === 3, prefs.quality)
   for (const side of [-1, 1]) {
     const x = side * 0.12,
@@ -246,7 +248,9 @@ export async function play(
         if (queue.length > 12) queue.shift()
       }
     }
-    if (!body || now - lastDraw < 1000 / prefs.fps - 0.8) return
+    // Leave fixed input cadence intact while menus or unfocused views are idle.
+    const renderLimit = locked ? prefs.fps : Math.min(24, prefs.fps)
+    if (!body || now - lastDraw < 1000 / renderLimit - 0.8) return
     if (lastDraw > 0 && canvas.hasAttribute('data-measure'))
       canvas.dispatchEvent(new CustomEvent('render-time', { detail: now - lastDraw }))
     const elapsed = now - lastDraw
@@ -351,15 +355,20 @@ export async function play(
     )
     flash.visible = s.tick - watching.shot < 3 && gun > 0 && gun < 15
     renderer.clear()
+    if (now - shadowAt >= 65) {
+      renderer.shadowMap.needsUpdate = true
+      shadowAt = now
+    }
     renderer.render(world, cam)
     const { calls, triangles } = renderer.info.render
     renderer.clearDepth()
-    if (!aim || guns[current].kind !== 4) renderer.render(hands, view)
+    const hasHands = !aim || guns[current].kind !== 4
+    if (hasHands) renderer.render(hands, view)
     count++
     if (now - start > 500) {
       canvas.dataset.fps = String(Math.round((count * 1000) / (now - start)))
-      canvas.dataset.draw = String(calls + renderer.info.render.calls)
-      canvas.dataset.triangles = String(triangles + renderer.info.render.triangles)
+      canvas.dataset.draw = String(calls + (hasHands ? renderer.info.render.calls : 0))
+      canvas.dataset.triangles = String(triangles + (hasHands ? renderer.info.render.triangles : 0))
       count = 0
       start = now
     }

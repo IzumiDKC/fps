@@ -56,6 +56,7 @@ export class Brain {
   next = 0
   destination: Point = { x: 0, z: 0 }
   think(p: Player, s: State, nav: Navigation, n: number) {
+    if (s.mode === 0 && s.tick < 160) return { ...neutral(), yaw: p.yaw }
     const i = neutral(),
       at = { ...p, y: eye(p) }
     const enemies = s.players.filter((t) => t.hp > 0 && t !== p && (!isTeams(s.mode) || t.team !== p.team))
