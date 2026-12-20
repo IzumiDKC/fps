@@ -42,3 +42,7 @@ th{font:600 16px var(--title);color:#bed0d3;text-transform:uppercase}td{font-wei
 .loading{height:3px;margin:20px 0;background:linear-gradient(90deg,#34444d 20%,#ff8235 50%,#34444d 80%);background-size:200% 100%;animation:load 1s linear infinite}
 @keyframes load{to{background-position:200% 0}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.ammo .weapon{display:none}.life,.ammo{font-size:27px;height:47px}}
+
+.scope{z-index:0}.hud>.timer,.hud>.objective,.hud>.radar,.hud>.feed,.hud>.life,.hud>.ammo,.hud>.money,.hud>.dead,.hud>.stats,.hud>.hurt,.hud>progress{z-index:1}
+.hud>.flash{z-index:2}.veil,.hint{z-index:3}
+.config .row{position:sticky;bottom:0;background:#101a1efc;padding:5px 0;border-top:1px solid #ffffff26}

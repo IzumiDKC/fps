@@ -192,12 +192,31 @@ function warehouseWall(f: Forge, w: number, h: number, door: boolean, id: number
         f.panel('light', steel, x, 3.78, 0.222, 0.63, 0.105, 0.018)
       }
     }
-    if (w > 4) sign(f, 11, 0, 1.78, 0.022, 1.16, 0.29)
+    if (w > 4) {
+      sign(f, 11, 0, 1.78, 0.022, 1.16, 0.29)
+      const x = -w * 0.29
+      f.panel('metal', steel, x, 1.39, 0.067, 0.68, 1.06, 0.124, 0.015)
+      f.panel('paint', 0xa4a68b, x, 1.39, 0.137, 0.61, 0.98, 0.025, 0.008)
+      for (let i = 0; i < 5; i++) f.panel('metal', tar, x, 1.03 + i * 0.044, 0.155, 0.46, 0.017, 0.012)
+      f.panel('poly', tar, x + 0.215, 1.5, 0.176, 0.041, 0.18, 0.04)
+      for (const u of [-0.13, 0.13]) f.rod('metal', iron, [x + u, 1.91, 0.062], [x + u, h, 0.062], 0.032, 8)
+    }
   }
 }
 function facade(f: Forge, w: number, h: number, n: number) {
   if (w >= 3) {
     const x = w / 2 - 0.72
+    if (n % 3 !== 1 && w >= 4) {
+      const door = -w / 2 + 1.05
+      f.panel('wall', 0xc7b89f, door, 1.22, 0.046, 1.6, 2.44, 0.098)
+      f.panel('paint', n % 2 ? 0x345256 : 0x694537, door, 1.15, 0.103, 1.32, 2.3, 0.06, 0.011)
+      for (const i of [-1, 1]) {
+        f.panel('window', 0x293639, door + i * 0.285, 1.64, 0.143, 0.48, 0.93, 0.019)
+        f.panel('metal', steel, door + i * 0.064, 1.06, 0.167, 0.035, 0.35, 0.047)
+      }
+      f.panel('metal', iron, door, 0.112, 0.094, 1.4, 0.212, 0.205)
+      f.panel('paint', n % 2 ? 0x49746d : 0x8a5732, door, 2.42, 0.18, 1.97, 0.087, 0.49, 0.01, [0.21, 0, 0])
+    }
     f.panel('metal', iron, x, 2.26, 0.175, 0.92, 0.48, 0.33, 0.016)
     for (let j = 0; j < 8; j++) f.panel('alloy', steel, x, 2.08 + j * 0.049, 0.35, 0.81, 0.016, 0.039)
     f.panel('paint', n % 2 ? 0x37645c : 0x693b2f, 0, 2.52, 0.075, w, 0.13, 0.16)
@@ -206,6 +225,7 @@ function facade(f: Forge, w: number, h: number, n: number) {
     f.panel('wall', 0xd2c9ad, 0, i + 0.12, 0.023, w, 0.235, 0.13, 0.013)
     for (let x = -w / 2 + 1.05; x < w / 2 - 0.51; x += 2.13) {
       if (i + 2.1 > h) break
+      if (!i && n % 3 !== 1 && w >= 4 && x < -w / 2 + 1.1) continue
       const y = i + 1.46
       f.panel('metal', tar, x, y, 0.023, 1.32, 1.68, 0.073)
       f.panel(
@@ -390,6 +410,11 @@ function truss(f: Forge, a: P, b: P, width: number, color: number) {
 function backdrop(world: T.Scene, lib: Library, map: number) {
   const f = new Forge(lib)
   if (map === 1) {
+    for (const x of [-11, 11]) {
+      f.panel('paint', safety, x, 5.86, 0, 1.1, 0.65, 40)
+      f.panel('metal', iron, x, 5.48, 0, 1.2, 0.12, 40)
+      for (let i = -17; i <= 17; i += 4) f.panel('metal', tar, x, 5.86, i, 1.14, 0.66, 0.085)
+    }
     for (let z = -20; z <= 20; z += 5) {
       f.panel('metal', iron, 0, 7, z, 41, 0.3, 0.24)
       f.panel('metal', steel, 0, 8.4, z, 41, 0.24, 0.22)
@@ -428,6 +453,24 @@ function backdrop(world: T.Scene, lib: Library, map: number) {
         band.rod('metal', iron, [x + 2, h, 0], [x + 2, h + 3.4, 0], 0.062)
       }
       if (map === 2) {
+        for (const x of [-16, 0, 16]) {
+          band.rod('metal', iron, [x, 4.1, 9.7], [x, 8.9, 9.7], 0.06)
+          band.panel('metal', iron, x, 8.86, 10.39, 0.104, 0.113, 1.46)
+          band.panel('light', steel, x, 8.78, 10.89, 0.32, 0.116, 0.55, 0.024)
+        }
+        for (let x = -16; x < 16; x += 16) {
+          for (let i = 0; i < 10; i++) {
+            const sag = (u: number) => 8.17 - 1.15 * Math.sin((pi * u) / 10)
+            band.rod(
+              'rubber',
+              tar,
+              [x + i * 1.6, sag(i), 9.7],
+              [x + (i + 1) * 1.6, sag(i + 1), 9.7],
+              0.024,
+              5,
+            )
+          }
+        }
         band.rod('metal', iron, [5, 7, 3], [5, 14, 3], 0.09)
         for (let j = -2; j <= 2; j++) band.panel('metal', iron, 5, 13 + j * 0.39, 3, 2, 0.035, 0.04)
         for (let j = 0; j < 3; j++) {

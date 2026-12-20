@@ -469,13 +469,19 @@ export function operator(lib: Library, armory: Armory, team: number) {
     const fall = p.hp ? 0 : smooth(2.5 - p.dead, 0, 0.55)
     contact.visible = p.ground
     pivot.rotation.x = fall * 1.53
-    pivot.position.y = 0.215 * fall
+    pivot.position.y = 0.185 * fall ** 3
+    pivot.rotation.z = fall * 0.19
     const step = p.ground ? Math.min(1, speed / 5) : 0
     pelvis.position.y = 0.89 - 0.588 * crouch + 0.031 * step * Math.abs(Math.sin(phase))
-    spine.rotation.x = T.MathUtils.clamp(p.pitch * 0.48, -0.53, 0.49) - 0.14 * crouch
-    head.rotation.x = p.pitch * 0.32
-    const reload = p.load ? Math.sin((pi * p.load) / guns[id].reload) : 0
-    gun.rotation.set(p.pitch * 0.49 + p.kick * 0.14 - 0.64 * reload - 0.91 * stance, 0, -0.7 * reload)
+    spine.rotation.x =
+      T.MathUtils.clamp(p.pitch * 0.48, -0.53, 0.49) - 0.14 * crouch - 0.32 * Math.sin(pi * fall)
+    head.rotation.x = p.pitch * 0.32 - 0.38 * fall
+    const reload = p.hp && p.load ? Math.sin((pi * p.load) / guns[id].reload) : 0
+    gun.rotation.set(
+      p.pitch * 0.49 + p.kick * 0.14 - 0.64 * reload - 0.91 * stance - 0.5 * fall,
+      0.41 * fall,
+      -0.7 * reload - 0.76 * fall,
+    )
     gun.position.set(0.077, 0.31 + (p.aim ? 0.076 : 0), pistol ? -0.47 : -0.297)
     tip.position
       .set(0, 0.032, -length / 1000)
@@ -483,8 +489,10 @@ export function operator(lib: Library, armory: Armory, team: number) {
       .add(gun.position)
     for (const { upper, fore, thigh, calf, k } of limbs) {
       const walk = k * Math.sin(phase) * step * (1 - 0.75 * crouch)
-      thigh.rotation.x = 1.47 * crouch + walk * 0.58 + (p.ground ? 0 : k > 0 ? 0.71 : 0.2)
-      calf.rotation.x = -2.52 * crouch - Math.max(0, -walk) * 0.67 - (p.ground ? 0 : 0.8)
+      thigh.rotation.x =
+        1.47 * crouch + walk * 0.58 + fall * (k < 0 ? 0.54 : 0.22) + (p.ground ? 0 : k > 0 ? 0.71 : 0.2)
+      calf.rotation.x =
+        -2.52 * crouch - fall * (k < 0 ? 0.89 : 0.39) - Math.max(0, -walk) * 0.67 - (p.ground ? 0 : 0.8)
       // Solve each elbow in spine space with a side-dependent pole.
       const target = temp
         .set(

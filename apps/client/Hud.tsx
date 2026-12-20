@@ -55,7 +55,16 @@ function Icon({ kind }: { kind: number }) {
 function Radar({ s, p }: { s: State; p: Player }) {
   const theta = (p.yaw * 180) / Math.PI,
     rotation = prefs.rotate ? theta : 0,
-    scale = prefs.zoom / 100
+    scale = prefs.zoom / 105,
+    follow = 1 - Math.min(0.68, 14 / Math.max(1, Math.hypot(p.x, p.z) * scale)),
+    cx = p.x * follow,
+    cz = p.z * follow
+  const point = (x: number, z: number, limit: number) => {
+    const a = (x - cx) * scale,
+      b = (z - cz) * scale
+    const r = Math.min(1, limit / Math.max(0.01, Math.hypot(a, b)))
+    return 'rotate(' + rotation + ') translate(' + a * r + ' ' + b * r + ') rotate(' + -rotation + ')'
+  }
   return (
     <svg
       className="radar"
@@ -75,7 +84,7 @@ function Radar({ s, p }: { s: State; p: Player }) {
       </defs>
       <circle r="24" fill="#0c191eef" stroke="#fbf8e0" strokeWidth=".18" />
       <g clipPath="url(#rim)">
-        <g transform={'rotate(' + rotation + ') scale(' + scale + ') translate(' + -p.x + ' ' + -p.z + ')'}>
+        <g transform={'rotate(' + rotation + ') scale(' + scale + ') translate(' + -cx + ' ' + -cz + ')'}>
           <rect x="-20" y="-20" width="40" height="40" fill="#536368" />
           {level(s.map).map((b) => (
             <rect
@@ -89,15 +98,6 @@ function Radar({ s, p }: { s: State; p: Player }) {
               key={b.x + ',' + b.z}
             />
           ))}
-          {s.mode === 3 &&
-            sites.map((v, i) => (
-              <g key={v.x} transform={'translate(' + v.x + ' ' + v.z + ') rotate(' + -rotation + ')'}>
-                <circle r="2.9" fill="#dc6a24" />
-                <text y="1.4" textAnchor="middle" fill="white" fontSize="4.2">
-                  {i ? 'B' : 'A'}
-                </text>
-              </g>
-            ))}
           {s.players
             .filter((t) => t !== p && t.hp && isTeams(s.mode) && p.team === t.team)
             .map((t) => (
@@ -111,7 +111,21 @@ function Radar({ s, p }: { s: State; p: Player }) {
               />
             ))}
         </g>
-        <g transform={'rotate(' + (rotation - theta) + ')'}>
+        {s.mode === 3 &&
+          sites.map((v, i) => (
+            <g key={v.x} transform={point(v.x, v.z, 18.5)}>
+              <circle
+                r="2.65"
+                fill={s.planted && distance(s.planted, v) < 3 ? '#fa4d29' : '#ba5821'}
+                stroke="#ffd697"
+                strokeWidth=".16"
+              />
+              <text y="1.28" textAnchor="middle" fill="white" fontSize="3.7">
+                {i ? 'B' : 'A'}
+              </text>
+            </g>
+          ))}
+        <g transform={point(p.x, p.z, 16) + ' rotate(' + (rotation - theta) + ')'}>
           <path d="M0 0L-9 -11Q0 -18 9 -11Z" fill="url(#cone)" />
           <path d="M0 -2.1L1.65 1.6L0 .92L-1.65 1.6Z" fill="#ffd566" stroke="#302710" strokeWidth=".26" />
         </g>
@@ -214,11 +228,11 @@ export function Game({ s, p }: { s: State; p: Player }) {
         <Feed s={s} />
         <div className="life">
           <Heart />
-          {p.hp}
+          {view.hp}
           <Shield />
-          {p.armor}
+          {view.armor}
         </div>
-        <div className="money">
+        <div className="money" hidden={!p.hp}>
           {tactical && '$' + p.money + ' · '}
           {s.drops.some((d) => distance(p, d) < 2) ? 'F NHẶT VŨ KHÍ' : free ? 'B  /  TRANG BỊ' : ''}
         </div>
@@ -244,7 +258,7 @@ export function Game({ s, p }: { s: State; p: Player }) {
             {tactical ? 'ĐANG XEM · ' + view.name : `HỒI SINH SAU ${Math.ceil(p.dead)}`}
           </div>
         )}
-        {p.flash > 0 && <div className="flash" style={{ opacity: Math.min(1, p.flash * 1.4) }} />}
+        {view.flash > 0 && <div className="flash" style={{ opacity: Math.min(1, view.flash * 1.4) }} />}
       </div>
       {(page === 'loading' || page === 'failed') && (
         <div className="veil">
