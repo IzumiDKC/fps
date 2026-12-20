@@ -1,4 +1,4 @@
-import { chromium, type Page, type BrowserContext } from 'playwright'
+import { chromium, firefox, type Page, type BrowserContext } from 'playwright'
 import { mkdirSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { cpus, totalmem } from 'node:os'
@@ -18,7 +18,8 @@ if (scenarios && preset !== 'Medium') throw Error('Use node tests/visual.ts stat
 const quick = phase === 'reference' || scenarios,
   bench = phase === 'bench'
 const root = resolve('docs/visual-overhaul', phase)
-const output = join(root, preset + '.json')
+const gecko = bench && process.argv[4] === 'firefox'
+const output = join(root, (gecko ? 'firefox-' : '') + preset + '.json')
 if (phase === 'before' && existsSync(join(root, 'map2.jpg'))) throw Error('Protected baseline')
 mkdirSync(root, { recursive: true })
 const f = await fixture()
@@ -69,12 +70,16 @@ async function measure(p: Page, map: number, width: number, height: number) {
   assert(data.frames > 12 && data.glError === 0)
 }
 try {
-  context = await chromium.launchPersistentContext(join(f.dir, 'chrome'), {
-    channel: 'chrome',
-    headless: true,
-    viewport: { width: 1366, height: 768 },
-    locale: 'vi-VN',
-  })
+  context = await (gecko ? firefox : chromium).launchPersistentContext(
+    join(f.dir, gecko ? 'firefox' : 'chrome'),
+    {
+      channel: gecko ? undefined : 'chrome',
+      firefoxUserPrefs: { 'webgl.force-enabled': true },
+      headless: true,
+      viewport: { width: 1366, height: 768 },
+      locale: 'vi-VN',
+    },
+  )
   const page = context.pages()[0] ?? (await context.newPage())
   page.setDefaultTimeout(15000)
   page.on('pageerror', (e) => errors.push(e.message))

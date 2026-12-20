@@ -1,0 +1,47 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebFPS · Đối chiếu đồ họa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1215;color:#edf1ef;font:15px/1.5 'Segoe UI',Arial,sans-serif}main{width:min(94vw,1440px);margin:auto}header,nav,.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #354048;justify-content:space-between}h1{font:italic 900 24px Arial;letter-spacing:-1px}em,a{color:#ff8c52}.tag,small{font:700 12px monospace;letter-spacing:1px;color:#bbcccd}h2{margin:0 auto 0 0;font-size:clamp(18px,2vw,26px)}nav{margin:16px 0}button,select{border:1px solid #425057;border-radius:4px;padding:10px 16px;color:inherit;font:inherit;background:#172328}button{cursor:pointer}button:hover,select:focus-visible{border-color:coral}figure{margin:0}#frame{position:relative;overflow:hidden;aspect-ratio:1366/768;isolation:isolate;background:#131e23}#frame img{position:absolute;inset:0;width:100%;height:100%}#right{clip-path:inset(0 0 0 var(--p))}.caption{position:absolute;bottom:14%;font-weight:700;color:#fff;background:#12181cef;padding:5px 13px;letter-spacing:2px}.new{right:0;background:#f87937;color:#131718}#line{pointer-events:none;position:absolute;background:#fff;top:0;bottom:0;left:var(--p);width:2px}#line:after{content:'↔';position:absolute;top:47%;left:-19px;border-radius:50%;color:#181e21;background:white;font:bold 25px/40px Arial;text-align:center;width:40px;box-shadow:0 2px 15px #0006}#frame input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}#frame:focus-within{outline:2px solid coral}.bar{justify-content:center;padding:12px 0}p{color:#b8c4c9}.gallery,.movies{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.movies{grid-template-columns:1fr 1fr}.gallery img,video{width:100%;display:block}.gallery button{padding:0;overflow:hidden}.gallery span{display:block;padding:5px}details{border-top:1px solid #304047;margin-top:16px;padding-bottom:15px}summary{padding:16px 0;cursor:pointer;font-size:18px;font-weight:600}footer{margin:22px 0 60px}@media(max-width:740px){.gallery,.movies{grid-template-columns:1fr}nav{gap:6px}h2{width:100%}.caption{font-size:10px}.bar small{width:100%;text-align:center}select{max-width:69%}}
+</style><main>
+<header><h1>WEB<em>FPS</em> <small> /  HÌNH ẢNH</small></h1><span class="tag">ALPHA 0.1.0  ·  CHROME 159  ·  HIGH</span></header>
+<nav><h2 id="title"></h2><button id="prev" aria-label="Cảnh trước">←</button><select id="scene" aria-label="Chọn cảnh"></select><button id="next" aria-label="Cảnh sau">→</button></nav>
+<figure id="frame" style="--p:45%"><img alt="Bản gốc" id="left"><img alt="Bản mới" id="right"><span class="caption">TRƯỚC</span><span class="caption new">SAU</span><div id="line"></div><input id="split" type="range" min="0" max="100" value="45" aria-label="Vị trí vạch so sánh"></figure>
+<div class="bar"><a id="original">Ảnh trước</a><small>KÉO VẠCH HOẶC DÙNG PHÍM ← →</small><a id="revised">Ảnh sau</a></div>
+<p>Ảnh chụp game thật 1366 × 768. Hai lượt cùng kịch bản phòng, góc nhìn 76°, cùng vị trí đặt nhân vật ở các cảnh tĩnh. Nhịp máy chủ, hiệu ứng, chuyển động, mã phòng và thời điểm nạp có thể khác. Bản cũ dùng cấu hình mặc định có bóng và khử răng cưa.</p>
+<details open><summary>18 trang bị · mở từng ảnh để so sánh</summary><div class="gallery" id="arms"></div></details>
+<details open><summary>Góc nhìn bổ sung của bản nâng cấp</summary><div class="gallery" id="more"></div></details>
+<details open><summary>Chế độ đặt thiết bị · góc nhìn 100°</summary><div class="gallery" id="tactical"></div></details>
+<details open><summary>Video chơi thử · hai lượt tập với bot</summary><div class="movies"><figure>Trước<video controls muted preload="metadata" src="before/clip.webm"></video></figure><figure>Sau<video controls muted preload="metadata" src="after/clip.webm"></video></figure></div></details>
+<footer><a href="FINAL_REVIEW.md">Báo cáo bàn giao</a> · <a href="PERFORMANCE_REPORT.md">Hiệu năng</a> · <a href="ASSET_MANIFEST.md">Nguồn tài sản</a></footer>
+</main>
+<script>
+const by=id=>document.getElementById(id)
+const names=['Kestrel','Lynx 9','Fennec','Anvil','Swift','Vectora','Wasp','Raptor 4','Bison 7','Saber','Aster','Orion','Harrier','Forge','Twin','Phá mảnh','Khói','Choáng']
+const entries=[['map0','Bến cảng 07'],['gun7','Cận cảnh Raptor 4'],['gun1','Găng tay và tư thế cầm'],['scope','Ống ngắm Orion'],['character','Đặc nhiệm hai đội'],['container','Vỏ tôn và cửa container'],['ground','Bề mặt bê tông'],['side2','Mặt đứng công trình'],['map1','Xưởng đúc'],['map2','Phố cao tầng'],['sky1','Ánh sáng nhà xưởng'],['sky2','Ánh sáng và bóng đổ'],['side1','Radar khi quay góc'],['crouch','HUD khi ngồi'],['menu','Menu chính'],['lobby','Phòng chờ'],['fire','Hiệu ứng khi bắn'],['reload','Nạp đạn'],['move','Di chuyển'],['jump','Nhảy'],['settings','Cài đặt'],['browser','Tìm phòng'],['create','Tạo phòng'],['score','Bảng điểm'],['shop','Trang bị'],['pause','Menu trận đấu'],...names.map((name,i)=>['gun'+i,name])]
+const picker=by('scene')
+entries.forEach(([id,label],i)=>picker.add(new Option(String(i+1).padStart(2,'0')+'  /  '+label,id)))
+function show(i){
+ picker.selectedIndex=(i+entries.length)%entries.length
+ by('title').textContent=entries[picker.selectedIndex][1]
+ by('original').href=by('left').src='before/'+picker.value+'.jpg'
+ by('revised').href=by('right').src='after/'+picker.value+'.jpg'
+}
+by('prev').onclick=()=>show(picker.selectedIndex-1)
+by('next').onclick=()=>show(picker.selectedIndex+1)
+picker.onchange=()=>show(picker.selectedIndex)
+by('split').oninput=e=>by('frame').style.setProperty('--p',e.target.value+'%')
+function thumb(id,name,i){
+ const a=document.createElement(i===undefined?'a':'button')
+ const img=new Image();img.alt=name;img.src=(id.startsWith('states/')?'':'after/')+id+'.jpg'
+ const text=document.createElement('span');text.textContent=name
+ a.append(img,text)
+ if(i===undefined)a.href=img.src
+ else a.onclick=()=>{show(entries.length-18+i);window.scrollTo(0,0)}
+ by(id.startsWith('states/')?'tactical':i===undefined?'more':'arms').append(a)
+}
+names.forEach((name,i)=>thumb('gun'+i,name,i))
+Object.entries({ads:'Ngắm qua kính',walk:'Đi bộ',drop:'Vũ khí rơi',death:'Tử trận',spectator:'Theo dõi người chơi',respawn:'Hồi sinh',explosion:'Vụ nổ',smoke:'Khói', 'crouched-target':'Nhân vật ngồi'}).forEach(([id,name])=>thumb(id,name))
+Object.entries({objective:'Mục tiêu A và B','empty-moving':'Nạp băng rỗng khi chạy',wall:'Ngắm sát vách',flash:'Lựu đạn choáng','team-spectator':'Theo dõi đồng đội',lobby:'Đổi đội'}).forEach(([id,label])=>thumb('states/'+id,label))
+show(0)
+</script></html>

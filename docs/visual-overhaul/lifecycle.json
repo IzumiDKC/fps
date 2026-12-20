@@ -1,0 +1,12 @@
+{
+  "session": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-F3Hlwr",
+  "date": "2026-12-20T09:27:09.089Z",
+  "results": [
+    "left during GLB load",
+    "recovered after deliberate GLB 404",
+    "context 0 released",
+    "context 1 released",
+    "context 2 released"
+  ],
+  "errors": []
+}

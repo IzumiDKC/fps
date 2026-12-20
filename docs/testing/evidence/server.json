@@ -1,65 +1,63 @@
 {
-  "id": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-UUEFcL",
+  "id": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-oC6Xev",
   "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
   "ram": 25521606656,
   "node": "v24.12.0",
-  "date": "2026-12-20T08:30:43.134Z",
+  "date": "2026-12-20T09:28:42.190Z",
   "reports": [
     {
       "size": 10,
-      "elapsed": 401.7979,
+      "elapsed": 440.69840000000005,
       "cpuUs": {
-        "user": 281000,
-        "system": 0
-      },
-      "simulationTicks": 2400,
-      "meanMs": 0.14839241666666683,
-      "p95": 0.3341000000000349,
-      "p99": 0.6537000000000717,
-      "peak": 7.751300000000015,
-      "heap": 35789432,
-      "rawStateBytes": 6915.253333333333
-    },
-    {
-      "size": 16,
-      "elapsed": 727.4461,
-      "cpuUs": {
-        "user": 438000,
+        "user": 219000,
         "system": 31000
       },
       "simulationTicks": 2400,
-      "meanMs": 0.2714785000000022,
-      "p95": 0.555599999999913,
-      "p99": 0.848700000000008,
-      "peak": 5.233500000000049,
-      "heap": 37449944,
-      "rawStateBytes": 10843.271666666667
+      "meanMs": 0.16253404166666655,
+      "p95": 0.3573999999999842,
+      "p99": 0.7312000000000012,
+      "peak": 8.473099999999988,
+      "heap": 37047096,
+      "rawStateBytes": 6877.400833333333
+    },
+    {
+      "size": 16,
+      "elapsed": 741.7395999999999,
+      "cpuUs": {
+        "user": 484000,
+        "system": 0
+      },
+      "simulationTicks": 2400,
+      "meanMs": 0.27678170833333343,
+      "p95": 0.5739999999998417,
+      "p99": 0.8709999999999809,
+      "peak": 3.1458000000000084,
+      "heap": 41270352,
+      "rawStateBytes": 10855.644166666667
     }
   ],
   "network": {
-    "seconds": 5.0319722,
+    "seconds": 5.0043732,
     "rtts": [
       1,
       1,
       1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
       2,
-      1,
-      1,
       0,
       0,
       1,
-      1,
       0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      1
+      0
     ],
-    "snapshots": 105,
-    "meanBytes": 5992.333333333333,
-    "totalBytes": 629195,
-    "eventLoopDelayP99ms": 20.267007
+    "snapshots": 104,
+    "meanBytes": 6012.192307692308,
+    "totalBytes": 625268,
+    "eventLoopDelayP99ms": 24.936447
   }
 }

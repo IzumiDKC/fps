@@ -1,0 +1,22 @@
+{
+  "session": "F:\\BVUB\\Game\\half life\\.test-runs\\fps-6Lkeyk",
+  "time": "2026-12-20T09:23:47.480Z",
+  "preset": "Medium",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "ram": 25521606656,
+  "browser": "159.0.8154.108",
+  "metrics": [
+    {
+      "map": 0,
+      "playableMs": 3718
+    },
+    {
+      "swap": true,
+      "emptyReloadCancelled": true,
+      "spectator": "Rio",
+      "fov": 100,
+      "contextLost": true
+    }
+  ],
+  "errors": []
+}

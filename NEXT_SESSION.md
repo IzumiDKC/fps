@@ -1,8 +1,8 @@
 # Bàn giao Codex
-Đọc AGENTS.md, PROJECT_STATE.md, docs/PRODUCT_REQUIREMENTS.md, ROADMAP.md, TASKS.md, KNOWN_ISSUES.md, docs/releases/0.1.0-alpha.1.md và docs/testing/REVIEW.md. Xem git status --short --branch và git log -5. Checkpoint code 9198c0d. Chỉ Codex.
+Đọc AGENTS.md, PROJECT_STATE.md, docs/PRODUCT_REQUIREMENTS.md, ROADMAP.md, TASKS.md, KNOWN_ISSUES.md, docs/releases/0.1.0-alpha.1.md và docs/testing/REVIEW.md. Xem git status --short --branch và git log -5. Nhánh feature/realistic-3d-visual-overhaul dựa trên 0fa911b. Đọc docs/visual-overhaul/FINAL_REVIEW.md và VISUAL_QA.md trong cùng thư mục. Chỉ Codex.
 
 ## Chạy
-Máy này đã có node_modules, dist và SQL schema 1. `pnpm start` ở 127.0.0.1:3100 hoặc `pnpm dev`. Xem README. Không có server thử đang chạy. Tách UI, mô phỏng dùng Rapier chung, transport ws, SQL native Windows, xem DECISIONS.md. Chỉ chạy một writer. Không đặt secret trong tài liệu hoặc tham số CLI.
+Theo yêu cầu hiện hành, chỉ chạy máy chủ tạm trong kiểm thử rồi đóng. Không bật máy chủ thường hay tự khởi động. Máy này đã có node_modules, dist và SQL schema 1. `pnpm start` ở 127.0.0.1:3100 hoặc `pnpm dev`. Xem README. Không có server thử đang chạy. Tách UI, mô phỏng dùng Rapier chung, transport ws, SQL native Windows, xem DECISIONS.md. Chỉ chạy một writer. Không đặt secret trong tài liệu hoặc tham số CLI.
 
 `pnpm test` chạy Vitest. `pnpm verify` chạy cả build, test SQL clone, Playwright, hiệu năng và đánh giá 15 tổ hợp. `pnpm cleanup:test` sau khi kết thúc mọi fixture. Soak riêng `pnpm test:soak` mặc định 7.200 giây. Ghi lại evidence trước dọn và kiểm tra trạng thái process/port/DB.
 

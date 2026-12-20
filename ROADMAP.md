@@ -15,3 +15,6 @@ TASKS.md theo dõi từng phần, toàn bộ chi tiết tại docs/PRODUCT_REQUI
 |0.11.0 Hardening|mục 18, khôi phục và đối chiếu, quyền tối thiểu, identity, ban, audit|
 |1.0.0-rc.1|Cài sạch, hai lượt review và chạy lại tất cả ma trận, không P0/P1|
 |1.0.0 Stable|Mọi cổng mục 24 kể cả soak ít nhất hai giờ có bằng chứng|
+
+## Nhánh đồ họa 20/12/2026
+Đã thực hiện phần hình ảnh của các mục 0.7, 0.9 và 0.10 trên nền Alpha. [So sánh](docs/visual-overhaul/BEFORE_AFTER.html) và [đo đạc](docs/visual-overhaul/PERFORMANCE_REPORT.md). Cần duyệt dáng tay, độ đa dạng môi trường, chuyển động và đo Firefox 1440p lâu hơn. Các cổng phát hành vẫn mở.

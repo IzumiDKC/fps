@@ -1,0 +1,88 @@
+WebFPS / 0.1.0-alpha.1 / 20-12-2026 / Windows
+pnpm verify — exit 0. Selected lines
+$ pnpm lint && pnpm build && pnpm test:all
+Checked 44 files in 24ms. No fixes applied.
+$ pnpm typecheck && vite build apps/client
+$ pnpm test && pnpm test:database && pnpm test:e2e && pnpm test:performance && pnpm test:balance
+ Test Files  7 passed (7)
+      Tests  34 passed (34)
+$ pnpm db:migration-test
+Test session F:\BVUB\Game\half life\.test-runs\fps-DxceKY pid 12068 http://127.0.0.1:60335
+Verified unavailable catalog, restart, concurrent replay and markers
+Removed F:\BVUB\Game\half life\.test-runs\fps-DxceKY
+Verified migrations, duplicate, rollback, Unicode, offset, COPY_ONLY, VERIFYONLY, restore, CHECKDB and 8 table digests
+Absent WebFPS_Clone_71d64d7a35c94b1c9aee04e7a9463fbc
+Absent WebFPS_Test_71d64d7a35c94b1c9aee04e7a9463fbc
+Absent D:\SQLDATA\Backup\fps-71d64d7a35c94b1c9aee04e7a9463fbc.bak
+$ node tests/e2e.ts
+Test session F:\BVUB\Game\half life\.test-runs\fps-97EWQ5 pid 16060 http://127.0.0.1:60336
+Removed F:\BVUB\Game\half life\.test-runs\fps-97EWQ5
+$ node tests/performance.ts
+Test session F:\BVUB\Game\half life\.test-runs\fps-oC6Xev pid 26540 http://127.0.0.1:58868
+Removed F:\BVUB\Game\half life\.test-runs\fps-oC6Xev
+$ node tests/balance.ts
+Bến cảng 07 15 [ 9, 7, 5, 21, 3 ]
+Xưởng đúc 15 [ 7, 5, 3, 20, 3 ]
+Phố cao tầng 9 [ 7, 5, 4, 7, 3 ]
+
+Isolated visual fixtures — owner PID, path, host and removal
+Test session F:\BVUB\Game\half life\.test-runs\fps-6Lkeyk pid 22840 http://127.0.0.1:56707
+Removed F:\BVUB\Game\half life\.test-runs\fps-6Lkeyk
+Test session F:\BVUB\Game\half life\.test-runs\fps-Urt5Tx pid 19344 http://127.0.0.1:55133
+Captured map 0 []
+Captured map 1 []
+Captured map 2 []
+Removed F:\BVUB\Game\half life\.test-runs\fps-Urt5Tx
+Test session F:\BVUB\Game\half life\.test-runs\fps-SIC5z9 pid 28824 http://127.0.0.1:58823
+Removed F:\BVUB\Game\half life\.test-runs\fps-SIC5z9
+Test session F:\BVUB\Game\half life\.test-runs\fps-WSRUZG pid 9320 http://127.0.0.1:58836
+Captured map 0 []
+Captured map 1 []
+Captured map 2 []
+Removed F:\BVUB\Game\half life\.test-runs\fps-WSRUZG
+Test session F:\BVUB\Game\half life\.test-runs\fps-4kiEma pid 18104 http://127.0.0.1:57481
+Captured map 0 []
+Captured map 1 []
+Captured map 2 []
+Removed F:\BVUB\Game\half life\.test-runs\fps-4kiEma
+Test session F:\BVUB\Game\half life\.test-runs\fps-AvZ0il pid 23024 http://127.0.0.1:64920
+Captured map 0 []
+Captured map 1 []
+Captured map 2 []
+Removed F:\BVUB\Game\half life\.test-runs\fps-AvZ0il
+
+Additional Chrome tests
+Test session F:\BVUB\Game\half life\.test-runs\fps-F3Hlwr pid 28336 http://127.0.0.1:64230
+[
+  'left during GLB load',
+  'recovered after deliberate GLB 404',
+  'context 0 released',
+  'context 1 released',
+  'context 2 released'
+]
+Removed F:\BVUB\Game\half life\.test-runs\fps-F3Hlwr
+
+E2E with two browser profiles per engine — High, FPS cap 120
+Chrome 159.0.8154.108  1080p 120.0 (low 116.7)   1440p 120.0 (low 117.2)
+Edge 159.0.4402.72     1080p 120.0 (low 117.6)   1440p 120.0 (low 117.6)
+Firefox 162.0.1        1080p 69.3  (low 33.3)    1440p 50.7  (low 30.0)
+Full samples in docs/testing/evidence/browsers.json
+
+Firefox — three scenes per profile
+Test session F:\BVUB\Game\half life\.test-runs\fps-LcaU5V pid 6908 http://127.0.0.1:52617
+Removed F:\BVUB\Game\half life\.test-runs\fps-LcaU5V
+Test session F:\BVUB\Game\half life\.test-runs\fps-vxEZvD pid 13952 http://127.0.0.1:55734
+Removed F:\BVUB\Game\half life\.test-runs\fps-vxEZvD
+
+Local comparison report, using isolated browser profiles
+fps-xzQEUv PID 3068, loopback 64838, 44 selections and two video streams
+fps-f3WV0o PID 3424, loopback 54299, 44 selections and two video streams
+Both session directories and automatic fixture servers closed.
+
+Cleanup audit 2026-12-20 16:31:12 Asia/Saigon
+No active project test or game process, no owned listeners. Port 3100 closed.
+pnpm cleanup:test verified no pending sessions and removed .test-runs.
+Reference fps-Y85nEW and review fps-853wS8 staging folders removed after preserving 10 selected iteration images. Verified 77 intermediate files gone.
+SQL clone, test database and backup removals confirmed by migration-test. Backup paths absent in final filesystem audit.
+Preserved 110 runtime JPEG images, two WebM clips, metrics, reports, test scripts, offline assets and Vite build.
+No debugging files retained.
