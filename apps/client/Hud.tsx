@@ -267,7 +267,13 @@ export function Game({ s, p }: { s: State; p: Player }) {
               {maps[s.map]} / {modes[s.mode]}
             </div>
             {page === 'loading' && <div className="loading" />}
-            <h2>{page === 'failed' ? 'Không mở được WebGL2' : 'Đang tải bản đồ…'}</h2>
+            <h2>{page === 'failed' ? 'Không tải được cảnh 3D' : 'Đang tải bản đồ…'}</h2>
+            {page === 'failed' && (
+              <p>
+                Hãy kiểm tra kết nối tới máy chủ và khả năng hỗ trợ WebGL2 của trình duyệt trước khi vào lại
+                phòng.
+              </p>
+            )}
             <button type="button" onClick={() => action('leave')}>
               Rời phòng
             </button>
